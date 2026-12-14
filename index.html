@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radiant Leader Hub</title>
-<meta name="claude:search" content="The Radiant Sisters leader hub home screen: a full-screen deep brick page with the Radiant Leader Hub headline, Psalm 34:5 typed in, and four glass tiles leading to the One Night, Small Groups and Social Media playbooks and the feedback forms. Opens with a soft cream intro where the verse appears word by word.">
+<meta name="claude:search" content="The Radiant Sisters leader hub home screen: a full-screen deep brick page with the Radiant Leader Hub headline, Psalm 34:5 typed in, with the top menu leading to the One Night, Small Groups and Social Media playbooks and the feedback forms. Opens with a soft cream intro where the verse appears word by word.">
 <meta name="theme-color" content="#5D1911">
 <script>try{var m=localStorage.getItem("mode");document.documentElement.dataset.mode=m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ body{text-transform:lowercase;color:var(--c-paper);padding-bottom:0!important;}
   background:radial-gradient(60% 55% at 50% 50%,rgb(233 184 192 / .55) 0%,rgb(233 184 192 / 0) 70%),#F6EDE6 var(--tx-light) top center/512px 512px repeat;color:var(--c-ink);}
 #intro .win{height:1.3em;overflow:hidden;position:relative;font-family:var(--f-title);font-weight:300;text-transform:uppercase;
   letter-spacing:-.035em;font-size:clamp(2.3rem,8vw,4.8rem);line-height:1.3em;min-width:11ch;text-align:center;}
-#intro .w{position:absolute;left:0;right:0;transform:translateY(110%);white-space:nowrap;}
+#intro .w{position:absolute;left:0;right:0;opacity:0;white-space:nowrap;}
 #intro .w.last{font-weight:700;color:var(--c-base);}
 #intro .w.last .mk{background:var(--c-accent)!important;}
 #intro .cite{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2.2rem);text-align:center;color:#7A5D63;opacity:0;}
@@ -83,10 +83,12 @@ body{text-transform:lowercase;color:var(--c-paper);padding-bottom:0!important;}
   -webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;}
 html.intro-on,html.intro-on body{background:#F6EDE6!important;}
 @media (prefers-reduced-motion:no-preference){
-  #intro .w{animation:wordin .95s var(--ease-flip) both;}
-  @keyframes wordin{0%{transform:translateY(110%)}22%,78%{transform:translateY(0)}100%{transform:translateY(-110%)}}
-  #intro .w.last{animation:lastin .6s var(--ease-settle) both;}
-  @keyframes lastin{from{transform:translateY(110%)}to{transform:translateY(0)}}
+  #intro .w{animation:wordin var(--step,.55s) linear both;}
+  @keyframes wordin{0%{opacity:0;transform:translateY(.25em);filter:blur(6px)}
+    22%,74%{opacity:1;transform:none;filter:blur(0)}
+    100%{opacity:0;transform:translateY(-.25em);filter:blur(6px)}}
+  #intro .w.last{animation:lastin .7s var(--ease-settle) both;}
+  @keyframes lastin{from{opacity:0;transform:translateY(.25em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
   #intro .w.last .mk{animation:bloom .9s var(--ease-settle) both;animation-delay:inherit;}
   @keyframes bloom{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
   #intro .cite{animation:fadein .6s ease forwards;}
@@ -179,10 +181,11 @@ html.intro-on,html.intro-on body{background:#F6EDE6!important;}
     try{sessionStorage.setItem('rlh-intro','1');}catch(e){}
     intro.hidden=false; root.classList.add('intro-on');
     typed.classList.add('hide');
-    const words=[...intro.querySelectorAll('.w')], n=words.length, step=0.62;
-    words.forEach((w,i)=>{ w.style.animationDelay=(0.3+i*step)+'s'; if(i===n-1){w.classList.add('last');} });
-    intro.querySelector('.cite').style.animationDelay=(0.3+(n-1)*step+0.4)+'s';
-    const L=(0.3+(n-1)*step+1.5)*1000;
+    const words=[...intro.querySelectorAll('.w')], n=words.length, step=0.55;
+    intro.style.setProperty('--step',step+'s');
+    words.forEach((w,i)=>{ w.style.animationDelay=(0.25+i*step)+'s'; if(i===n-1){w.classList.add('last');} });
+    intro.querySelector('.cite').style.animationDelay=(0.25+(n-1)*step+0.3)+'s';
+    const L=(0.25+(n-1)*step+1.4)*1000;
     let done=false;
     const reveal=()=>{
       if(done)return; done=true;
