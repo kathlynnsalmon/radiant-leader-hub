@@ -169,3 +169,16 @@ body.scrolled .disc{opacity:0;pointer-events:none;}
   @keyframes drift{50%{transform:translateY(-8px);}}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* ----- fold: a glass "read more" card, used on every page ----- */
+.fold{border-radius:22px;padding:1rem 1.25rem;max-width:720px;margin:1.4rem auto 0;text-align:left;}
+.fold > summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;}
+.fold > summary::-webkit-details-marker{display:none;}
+.fold .fold-h,.fold > summary h2,.fold > summary h3{font-size:clamp(1.05rem,2.4vw,1.25rem)!important;margin:0!important;max-width:none!important;text-align:left!important;line-height:1.1;}
+.fold .fold-h::before{display:none!important;}
+.fold .more{font-family:var(--f-mono);font-size:12px;color:var(--markc);white-space:nowrap;text-transform:lowercase;}
+.fold .more::after{content:"read more +";} .fold[open] .more::after{content:"close \2212";}
+.fold[open] > summary{margin-bottom:.4rem;}
+.fold ol{margin:.6rem 0 .2rem;padding-left:1.2rem;color:var(--muted);}
+.fold li{margin:.45rem 0;}
+.fold code{font-family:var(--f-mono);font-size:.9em;text-transform:none;}

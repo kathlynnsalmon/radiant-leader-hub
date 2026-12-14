@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radiant Feedback Forms</title>
-<meta name="claude:search" content="Radiant feedback forms page: two glass cards, one opening the End of Semester Leader Feedback form with a copy link button, one opening the Lead Team's private responses. Brick hero panel over cream linen, part of the Radiant leader hub.">
+<meta name="claude:search" content="Radiant feedback forms page: two glass cards, one opening the End of Semester Leader Feedback form with a copy link button, one opening the Lead Team's private responses. Photo hero of Radiant women under a brick tint, glass cards rising over it, on cream linen, part of the Radiant leader hub.">
 <meta name="theme-color" content="#F6EDE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1D1517" media="(prefers-color-scheme: dark)">
 <script>try{var m=localStorage.getItem("mode");document.documentElement.dataset.mode=m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
@@ -17,34 +17,32 @@ body{text-transform:lowercase;}
 .ttl{text-transform:uppercase;}
 .panel{margin:calc(env(safe-area-inset-top,0px) + 70px) max(.75rem,env(safe-area-inset-right,0px)) 0 max(.75rem,env(safe-area-inset-left,0px));
   border-radius:30px;color:var(--c-paper);padding:clamp(3rem,9vw,6rem) max(1.25rem,4vw) clamp(2.6rem,7vw,4.4rem);text-align:center;
-  background:linear-gradient(rgb(0 0 0 / .26),rgb(0 0 0 / .26)),var(--c-base) var(--tx-brick) top center/512px 512px repeat;
+  padding-bottom:clamp(7rem,16vw,10rem);
+  background:linear-gradient(180deg,rgb(94 26 18 / .5) 0%,rgb(58 20 14 / .62) 60%,rgb(42 14 10 / .8) 100%),url(../assets/img/ff-hero.jpg) center 28%/cover no-repeat;
   box-shadow:0 24px 60px -24px rgb(58 34 40 / .45);}
 @media (min-width:900px){.panel{margin-left:14px;margin-right:14px;}}
 .panel .label{color:rgb(251 245 242 / .78);}
 .panel .mk{background:var(--c-soft);}
 .panel h1{font-size:clamp(2.1rem,9vw,5rem);margin:.7rem 0 1rem;}
 .panel p{font-weight:300;font-size:clamp(16.5px,2vw,19px);max-width:52ch;margin:0 auto;opacity:.9;}
-.in{max-width:1120px;margin:0 auto;padding:clamp(2.4rem,6vw,4rem) max(1.25rem,env(safe-area-inset-right,0px)) 0 max(1.25rem,env(safe-area-inset-left,0px));}
+.in{position:relative;z-index:2;max-width:1120px;margin:calc(-1 * clamp(5rem,12vw,7rem)) auto 0;padding:0 max(1.25rem,env(safe-area-inset-right,0px)) 0 max(1.25rem,env(safe-area-inset-left,0px));}
 .two{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr);}
 @media (min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .card{border-radius:26px;padding:clamp(1.4rem,3vw,2rem);display:flex;flex-direction:column;gap:.8rem;}
-.card .n{font-family:var(--f-mono);font-weight:200;font-size:2.6rem;letter-spacing:-.06em;line-height:1;color:var(--markc);}
+.card .n{display:inline-flex;align-items:flex-start;gap:.2rem;font-family:var(--f-mono);font-weight:200;font-size:clamp(3.4rem,7vw,4.6rem);letter-spacing:-.06em;line-height:.85;color:var(--c-base);}
+.card .n .mk{width:.28em;height:.28em;background:var(--c-accent)!important;margin-top:.05em;}
+:root[data-mode="dark"] .card .n{color:var(--c-soft);}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .card .n{color:var(--c-soft);}}
+.card .top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:.2rem;}
+.card{box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 30px 70px -28px rgb(58 34 40 / .45)!important;}
 .card h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0;}
 .card p{margin:0;color:var(--muted);max-width:46ch;}
 .card ul{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;}
 .card li{min-height:36px;display:flex;align-items:center;padding:0 .85rem;border-radius:999px;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);}
 .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.6rem;align-items:center;}
 .linkline{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:none;overflow-wrap:anywhere;}
-.note{margin-top:1.4rem;max-width:720px;}
-.note details{border-radius:22px;padding:1rem 1.2rem;}
-.note summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;}
-.note summary::-webkit-details-marker{display:none;}
-.note summary h3{font-size:1.1rem;margin:0;}
-.note .more{font-family:var(--f-mono);font-size:12px;color:var(--markc);white-space:nowrap;}
-.note .more::after{content:"read more +";} .note details[open] .more::after{content:"close \2212";}
-.note ol{margin:.6rem 0 .2rem;padding-left:1.2rem;color:var(--muted);}
-.note li{margin:.45rem 0;}
-.note code{font-family:var(--f-mono);font-size:.9em;text-transform:none;}
+.note{margin-top:1.4rem;}
+.note .fold{margin:0;max-width:none;}
 .toast{position:fixed;left:50%;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:80;
   display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem .6rem .6rem;border-radius:999px;font-weight:600;font-size:14px;pointer-events:none;
   transition:opacity .25s ease,transform .5s var(--ease-settle);}
@@ -69,8 +67,7 @@ body{text-transform:lowercase;}
 <div class="in">
   <div class="two">
     <section class="card glass-bloom" aria-labelledby="f-h">
-      <span class="n">01</span>
-      <span class="label">the form</span>
+      <div class="top"><span class="n">01<i class="mk" aria-hidden="true"></i></span><span class="label">the form</span></div>
       <h2 class="ttl" id="f-h">Leader <b>feedback</b></h2>
       <p>One link for every leader. Each person picks where she led first, and only her questions show up.</p>
       <ul><li>on-site leaders</li><li>off-site leaders</li><li>coaches</li><li>lead team</li></ul>
@@ -81,8 +78,7 @@ body{text-transform:lowercase;}
       <span class="linkline" id="formurl">https://kathlynnsalmon.github.io/radiant-leader-hub/feedback/</span>
     </section>
     <section class="card glass-bloom" aria-labelledby="r-h">
-      <span class="n">02</span>
-      <span class="label">the responses</span>
+      <div class="top"><span class="n">02<i class="mk" aria-hidden="true"></i></span><span class="label">the responses</span></div>
       <h2 class="ttl" id="r-h">What leaders <b>said</b></h2>
       <p>Every answer lands in the Lead Team's private Google Sheet, with a tab for each role: On-site Leaders, Off-site Leaders, Coaches and Lead Team.</p>
       <ul><li>one tab per role</li><li>private to the lead team</li></ul>
@@ -91,8 +87,8 @@ body{text-transform:lowercase;}
   </div>
 
   <div class="note">
-    <details class="glass-bloom">
-      <summary><h3 class="ttl">Editing the form <b>later</b></h3><span class="more"></span></summary>
+    <details class="fold glass-bloom">
+      <summary><h3 class="ttl fold-h">Editing the form <b>later</b></h3><span class="more" aria-hidden="true"></span></summary>
       <ol>
         <li>Questions live in the <code>SECTIONS</code> list in the survey's <code>index.html</code> script. Each question has an id, a label (the Sheet column header), a type, a prompt and an optional show rule.</li>
         <li>The live form is the <code>index.html</code> in the <code>feedback</code> folder of this site. Never change or remove <code>SHEET_ENDPOINT</code>.</li>

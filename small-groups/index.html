@@ -429,7 +429,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
 <div class="rail" aria-hidden="true"><div class="rail-dot" id="dot"></div><div class="rail-time" id="rtime">Wednesdays</div></div>
 
 <header class="hero" data-rail="#F7EFE6">
-  <div class="hero-photo sg-photo" style="background-image:url(../assets/img/3411227b47af.jpg)"></div>
+  <div class="hero-photo sg-photo" style="background-image:url(../assets/img/sg-hero.jpg);background-position:center 40%"></div>
   <div class="hero-veil sg-veil"></div>
   <div class="hero-scrim"></div>
   <div class="wrap">
@@ -454,7 +454,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
       <a href="#before"><span class="cm-t">BEFORE</span><span class="cm-d" style="background:var(--beige)"></span><span class="cm-w"><b>What Radiant is, and who carries it</b><i>The people, how women find us, the semesters</i></span></a>
       <a href="#six"><span class="cm-t">6:00 PM</span><span class="cm-d" style="background:#EFD0B4"></span><span class="cm-w"><b>Leaders arrive</b><i>Lead team meets, table leaders set tables</i></span></a>
       <a href="#huddle"><span class="cm-t">6:20 PM</span><span class="cm-d" style="background:var(--rose)"></span><span class="cm-w"><b>The huddle</b><i>Every lead in one place, then doors</i></span></a>
-      <a href="#study"><span class="cm-t">7:00 PM</span><span class="cm-d" style="background:#C7627C"></span><span class="cm-w"><b>The teaching</b><i>Song of Songs, Lisa Harper</i></span></a>
+      <a href="#study"><span class="cm-t">7:00 PM</span><span class="cm-d" style="background:#C7627C"></span><span class="cm-w"><b>The teaching</b><i data-study="line">Song of Songs, Lisa Harper</i></span></a>
       <a href="#tables"><span class="cm-t">7:00 PM</span><span class="cm-d" style="background:var(--red)"></span><span class="cm-w"><b>At the tables</b><i>The run sheet, start to close</i></span></a>
       <a href="#week"><span class="cm-t">ALL WEEK</span><span class="cm-d" style="background:var(--pink)"></span><span class="cm-w"><b>Between nights</b><i>GroupMe, emails, coaches</i></span></a>
       <a href="#debrief"><span class="cm-t">SEMESTER END</span><span class="cm-d" style="background:#2A2140"></span><span class="cm-w"><b>What we ask afterward</b><i>Debrief and what to carry forward</i></span></a>
@@ -520,7 +520,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
           <div class="dir-sub">georgetown campus &middot; on site</div>
           <ul>
             <li><b>when</b><i>wednesdays, 7:00 to 8:30 pm</i></li>
-            <li><b>study</b><i>song of songs, lisa harper</i></li>
+            <li><b>study</b><i data-study="line">song of songs, lisa harper</i></li>
             <li><b>format</b><i>short teaching, then tables</i></li>
           </ul>
           <span class="dir-btn">join a radiant sisters group</span>
@@ -597,15 +597,23 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
     <h2 class="ttl">The study this <span class="end"><b>semester</b><i class="mk" aria-hidden="true"></i></span></h2>
     <p class="lead">It is usually a short teaching at the top from somebody, then discussion at the tables.</p>
     <div class="gamecard">
-      <div class="gc-title script">Song of Songs</div>
+      <div class="gc-title script" data-study="title">Song of Songs</div>
       <div class="gc-rule"></div>
-      <p class="gc-how">What we are going through right now. Lisa Harper also spoke at Radiant One Night, and the study guide was on the merch table that night.</p>
+      <p class="gc-how" data-study="note">What we are going through right now. Lisa Harper also spoke at Radiant One Night, and the study guide was on the merch table that night.</p>
       <div class="gc-grid">
-        <div><b>RUNS</b><i>Fall 2026</i></div>
-        <div><b>NEEDS</b><i>A teacher and the study guide</i></div>
-        <div><b>WHERE</b><i>On site and off site</i></div>
+        <div><b>TEACHER</b><i data-study="teacher">Lisa Harper</i></div>
+        <div><b>RUNS</b><i data-study="semester">Fall 2026</i></div>
+        <div><b>NEEDS</b><i data-study="needs">A teacher and the study guide</i></div>
+        <div><b>WHERE</b><i data-study="where">On site and off site</i></div>
       </div>
     </div>
+    <details class="fold glass-bloom study-fold"><summary><h3 class="ttl fold-h">How to change the <b>study</b></h3><span class="more" aria-hidden="true"></span></summary>
+      <ol>
+        <li>Open the GitHub repo <code>kathlynnsalmon/radiant-leader-hub</code> and go to <code>small-groups/study.js</code>.</li>
+        <li>Click the pencil to edit. Change only the words inside the quotation marks: the study, the teacher, the semester, what it needs, where it runs, and the short note.</li>
+        <li>Click Commit changes. In a minute or two, every spot on this page that names the study shows the new one.</li>
+      </ol>
+    </details>
     
   </div>
 </section>
@@ -704,8 +712,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
         <li><b>Results</b><i>In the Lead Team's Google Sheet, one tab per role. The Sheet stays private.</i></li>
       </ul>
       <a class="sv-link" href="../feedback/index.html">open the survey &rarr;</a>
-      <details class="sv-edit">
-        <summary>How to edit the survey later</summary>
+      <details class="fold glass-bloom">
+        <summary><h3 class="ttl fold-h">Editing the survey <b>later</b></h3><span class="more" aria-hidden="true"></span></summary>
         <ol>
           <li>Questions live in the <code>SECTIONS</code> list in the survey's <code>index.html</code> script. Each question has an id, a label (which becomes the Sheet column header), a type (text, textarea, number, single, multi, scale or roles), a prompt, and an optional show rule for conditional questions.</li>
           <li>The live link serves the copy of <code>index.html</code> in the GitHub repo <code>kathlynnsalmon/radiant-leader-feedback</code>, so upload the edited file there to update the live survey. Never change or remove <code>SHEET_ENDPOINT</code>.</li>
@@ -717,20 +725,21 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
   </div>
 </section>
 
-<section class="hour a-dawn" data-rail="#B8324A">
+<section class="hour a-dawn nextsec" data-rail="#B8324A">
   <div class="wrap">
     <span class="stamp sg-stamp">before the next semester</span>
-    <h2 class="ttl">Start here next <span class="end"><b>time</b><i class="mk" aria-hidden="true"></i></span></h2>
-    <p class="lead">What a new semester needs, in the order you will need it.</p>
-    <ul class="checks">
+    <details class="fold glass-bloom"><summary><h2 class="ttl fold-h">Start here next <span class="end"><b>time</b><i class="mk" aria-hidden="true"></i></span></h2><span class="more" aria-hidden="true"></span></summary>
+<p class="lead">What a new semester needs, in the order you will need it.</p>
+<ul class="checks">
       <li><span class="box"></span><div><b>Set the semester dates from the school calendar</b><i>Fall, spring and summer follow school</i></div></li>
-      <li><span class="box"></span><div><b>Choose the study</b><i>This fall it is Song of Songs with Lisa Harper</i></div></li>
+      <li><span class="box"></span><div><b>Choose the study</b><i>Then swap it on this page. Open how to change the study, up in the study section</i></div></li>
       <li><span class="box"></span><div><b>Confirm table leaders and coaches at every campus</b><i>One leader per table, a coach over each set of leaders</i></div></li>
       <li><span class="box"></span><div><b>Update every group in the church directory</b><i>On site and off site</i></div></li>
       <li><span class="box"></span><div><b>Start announcements and Instagram</b><i>At every campus, not only Georgetown</i></div></li>
       <li><span class="box"></span><div><b>Refresh the leaders group chat</b><i>This semester's leaders, nobody missing</i></div></li>
       <li><span class="box"></span><div><b>Plan seats around the next push</b><i>Open tables ready before the wave, not after</i></div></li>
     </ul>
+</details>
     <footer>
       <img class="endmark" src="../assets/img/rs.png" alt="Radiant Sisters" width="46" height="46">
       <p>part of the radiant sisters leader hub</p>
@@ -766,5 +775,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
 })();
 </script>
 <script>{const s=()=>document.body.classList.toggle("scrolled",scrollY>60);addEventListener("scroll",s,{passive:true});s();}</script>
+<script src="study.js"></script>
+<script>{const S=window.RADIANT_STUDY;if(S){const v={title:S.title,teacher:S.teacher,semester:S.semester,needs:S.needs,where:S.where,note:S.note,line:S.title+", "+S.teacher};document.querySelectorAll("[data-study]").forEach(e=>{const x=v[e.dataset.study];if(x)e.textContent=x;});}}</script>
 </body>
 </html>
