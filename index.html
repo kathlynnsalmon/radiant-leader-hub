@@ -23,7 +23,7 @@ body{text-transform:lowercase;color:var(--c-paper);padding-bottom:0!important;}
   background:linear-gradient(rgb(0 0 0 / .3),rgb(0 0 0 / .3));}
 @media (min-width:900px){.landing{padding-bottom:3rem;}}
 .landing .label{color:rgb(251 245 242 / .78);}
-.hero-line{font-size:clamp(1.7rem,8.4vw,5.4rem);margin:.9rem 0 1.2rem;white-space:nowrap;}
+.hero-line{font-size:clamp(1.7rem,8.4vw,6rem);margin:0 0 1.4rem;white-space:nowrap;}
 .pill{display:inline-flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;border-radius:999px;max-width:100%;flex-wrap:wrap;justify-content:center;}
 .typed{position:relative;font-family:var(--f-mono);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;display:inline-block;
   width:33ch;text-transform:lowercase;text-align:left;vertical-align:middle;}
@@ -44,7 +44,8 @@ body{text-transform:lowercase;color:var(--c-paper);padding-bottom:0!important;}
 .way .arr{width:34px;height:34px;border-radius:50%;background:var(--c-paper);color:var(--c-charcoal-2);display:grid;place-items:center;flex:none;}
 .way .arr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;}
 @media (hover:hover) and (pointer:fine){.ways:has(.way:hover) .way:not(:hover){opacity:.4;filter:blur(1.5px);}.way:hover{transform:translateY(-4px);}}
-.aboutbtn{margin-top:1.6rem;background:transparent;color:var(--c-paper);box-shadow:inset 0 0 0 1px rgb(251 245 242 / .35);}
+.church{margin-top:1.4rem;}
+.aboutbtn{margin-top:1.8rem;background:transparent;color:var(--c-paper);box-shadow:inset 0 0 0 1px rgb(251 245 242 / .35);}
 .aboutbtn:hover{background:rgb(251 245 242 / .1);}
 
 /* about sheet */
@@ -124,30 +125,12 @@ html.intro-on,html.intro-on body{background:#F6EDE6!important;}
 
 <main class="settle" id="page">
 <section class="landing">
-  <span class="label">celebration church &middot; radiant sisters &middot; lead team</span>
   <h1 class="ttl hero-line">Radiant leader <span class="end"><b>hub</b><i class="mk" aria-hidden="true"></i></span></h1>
   <div class="pill glass">
     <span class="typed" id="typed">those who look to him are radiant</span>
     <span class="cite">psalm 34:5</span>
   </div>
-  <nav class="ways" id="ways" aria-label="Playbooks and tools">
-    <a class="way glass" href="one-night/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z"/></svg></span>
-      <span class="row"><span><b>One night</b><small>event playbook</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    </a>
-    <a class="way glass" href="small-groups/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4.2" r="1.6"/><circle cx="12" cy="19.8" r="1.6"/><circle cx="4.2" cy="12" r="1.6"/><circle cx="19.8" cy="12" r="1.6"/></svg></span>
-      <span class="row"><span><b>Small groups</b><small>weekly playbook</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    </a>
-    <a class="way glass" href="social-media/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.4"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg></span>
-      <span class="row"><span><b>Social media</b><small>instagram playbook</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    </a>
-    <a class="way glass" href="feedback-forms/index.html">
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span>
-      <span class="row"><span><b>Feedback forms</b><small>end of semester</small></span><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    </a>
-  </nav>
+  <span class="label church">celebration church &middot; radiant sisters</span>
   <button class="btn small aboutbtn" type="button" id="aboutOpen">about this hub</button>
 </section>
 </main>
@@ -166,13 +149,14 @@ html.intro-on,html.intro-on body{background:#F6EDE6!important;}
     <dt>updated</dt><dd>December 2026</dd>
     <dt>add a playbook</dt><dd>Copy one playbook's folder, keep its design, write the new content, then add a tile here and a link in the menu on every page.</dd>
   </dl>
+  <p><button class="btn small ghost" type="button" id="replay">watch the intro again</button></p>
   <p class="label">"those who look to him are radiant, and their faces shall never be ashamed." psalm 34:5, esv</p>
 </div>
 
 <script>
 {
   const root=document.documentElement, intro=document.getElementById('intro'), page=document.getElementById('page');
-  const typed=document.getElementById('typed'), ways=document.getElementById('ways');
+  const typed=document.getElementById('typed');
   const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>60);
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
@@ -187,11 +171,14 @@ html.intro-on,html.intro-on body{background:#F6EDE6!important;}
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   const back=nav&&nav.type==='back_forward';
-  if(seen||calm||back){ page.classList.remove('settle'); }
+  const force=location.hash==='#intro';
+  if(force){try{history.replaceState(null,'',location.pathname);}catch(e){}}
+  document.getElementById('replay').addEventListener('click',()=>{try{sessionStorage.removeItem('rlh-intro');}catch(e){} location.hash='intro'; location.reload();});
+  if(!force&&(seen||calm||back)){ page.classList.remove('settle'); }
   else{
     try{sessionStorage.setItem('rlh-intro','1');}catch(e){}
     intro.hidden=false; root.classList.add('intro-on');
-    typed.classList.add('hide'); ways.classList.add('wait');
+    typed.classList.add('hide');
     const words=[...intro.querySelectorAll('.w')], n=words.length, step=0.62;
     words.forEach((w,i)=>{ w.style.animationDelay=(0.3+i*step)+'s'; if(i===n-1){w.classList.add('last');} });
     intro.querySelector('.cite').style.animationDelay=(0.3+(n-1)*step+0.4)+'s';
@@ -203,7 +190,6 @@ html.intro-on,html.intro-on body{background:#F6EDE6!important;}
       setTimeout(()=>page.classList.add('in'),50);
       setTimeout(()=>intro.remove(),1100);
       setTimeout(()=>{typed.classList.remove('hide');typed.classList.add('go');},900);
-      setTimeout(()=>{ways.classList.remove('wait');ways.classList.add('show');},1300);
     };
     const t=setTimeout(reveal,L);
     intro.addEventListener('click',()=>{clearTimeout(t);reveal();});
