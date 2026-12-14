@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radiant Feedback Forms</title>
+<meta name="claude:search" content="Radiant feedback forms page: two glass cards, one opening the End of Semester Leader Feedback form with a copy link button, one opening the Lead Team's private responses. Brick hero panel over cream linen, part of the Radiant leader hub.">
+<meta name="theme-color" content="#F6EDE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1517" media="(prefers-color-scheme: dark)">
+<script>try{var m=localStorage.getItem("mode");document.documentElement.dataset.mode=m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+body{text-transform:lowercase;}
+.ttl{text-transform:uppercase;}
+.panel{margin:calc(env(safe-area-inset-top,0px) + 70px) max(.75rem,env(safe-area-inset-right,0px)) 0 max(.75rem,env(safe-area-inset-left,0px));
+  border-radius:30px;color:var(--c-paper);padding:clamp(3rem,9vw,6rem) max(1.25rem,4vw) clamp(2.6rem,7vw,4.4rem);text-align:center;
+  background:linear-gradient(rgb(0 0 0 / .26),rgb(0 0 0 / .26)),var(--c-base) var(--tx-brick) top center/512px 512px repeat;
+  box-shadow:0 24px 60px -24px rgb(58 34 40 / .45);}
+@media (min-width:900px){.panel{margin-left:14px;margin-right:14px;}}
+.panel .label{color:rgb(251 245 242 / .78);}
+.panel .mk{background:var(--c-soft);}
+.panel h1{font-size:clamp(2.1rem,9vw,5rem);margin:.7rem 0 1rem;}
+.panel p{font-weight:300;font-size:clamp(16.5px,2vw,19px);max-width:52ch;margin:0 auto;opacity:.9;}
+.in{max-width:1120px;margin:0 auto;padding:clamp(2.4rem,6vw,4rem) max(1.25rem,env(safe-area-inset-right,0px)) 0 max(1.25rem,env(safe-area-inset-left,0px));}
+.two{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr);}
+@media (min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.card{border-radius:26px;padding:clamp(1.4rem,3vw,2rem);display:flex;flex-direction:column;gap:.8rem;}
+.card .n{font-family:var(--f-mono);font-weight:200;font-size:2.6rem;letter-spacing:-.06em;line-height:1;color:var(--markc);}
+.card h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0;}
+.card p{margin:0;color:var(--muted);max-width:46ch;}
+.card ul{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;}
+.card li{min-height:36px;display:flex;align-items:center;padding:0 .85rem;border-radius:999px;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.6rem;align-items:center;}
+.linkline{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:none;overflow-wrap:anywhere;}
+.note{margin-top:1.4rem;max-width:720px;}
+.note details{border-radius:22px;padding:1rem 1.2rem;}
+.note summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;}
+.note summary::-webkit-details-marker{display:none;}
+.note summary h3{font-size:1.1rem;margin:0;}
+.note .more{font-family:var(--f-mono);font-size:12px;color:var(--markc);white-space:nowrap;}
+.note .more::after{content:"read more +";} .note details[open] .more::after{content:"close \2212";}
+.note ol{margin:.6rem 0 .2rem;padding-left:1.2rem;color:var(--muted);}
+.note li{margin:.45rem 0;}
+.note code{font-family:var(--f-mono);font-size:.9em;text-transform:none;}
+.toast{position:fixed;left:50%;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:80;
+  display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem .6rem .6rem;border-radius:999px;font-weight:600;font-size:14px;pointer-events:none;
+  transition:opacity .25s ease,transform .5s var(--ease-settle);}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--second);color:var(--on-second);display:grid;place-items:center;font-style:normal;font-size:12px;}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="disc" href="../index.html" aria-label="Radiant leader hub home"><img src="../assets/img/rs.png" alt="" width="34" height="34"></a>
+  <nav class="dock" aria-label="Main"><a href="../index.html">home</a><a href="../one-night/index.html">one night</a><a href="../small-groups/index.html">small groups</a><a href="../social-media/index.html">social media</a><a href="../feedback-forms/index.html" aria-current="page">feedback forms</a></nav>
+</header>
+<nav class="tabbar" aria-label="Main"><a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/></svg><span>home</span></a><a href="../one-night/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z"/></svg><span>one night</span></a><a href="../small-groups/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4.2" r="1.6"/><circle cx="12" cy="19.8" r="1.6"/><circle cx="4.2" cy="12" r="1.6"/><circle cx="19.8" cy="12" r="1.6"/></svg><span>groups</span></a><a href="../social-media/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.4"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg><span>social</span></a><a href="../feedback-forms/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span>feedback</span></a></nav>
+
+<main>
+<header class="panel">
+  <span class="label">end of every semester</span>
+  <h1 class="ttl">Feedback <span class="end"><b>forms</b><i class="mk" aria-hidden="true"></i></span></h1>
+  <p>Send the form to every leader when a semester ends. Then read what they said before the debrief.</p>
+</header>
+
+<div class="in">
+  <div class="two">
+    <section class="card glass-bloom" aria-labelledby="f-h">
+      <span class="n">01</span>
+      <span class="label">the form</span>
+      <h2 class="ttl" id="f-h">Leader <b>feedback</b></h2>
+      <p>One link for every leader. Each person picks where she led first, and only her questions show up.</p>
+      <ul><li>on-site leaders</li><li>off-site leaders</li><li>coaches</li><li>lead team</li></ul>
+      <div class="acts">
+        <a class="btn" href="../feedback/index.html">open the form</a>
+        <button class="btn ghost" type="button" id="copy">copy link</button>
+      </div>
+      <span class="linkline" id="formurl">https://kathlynnsalmon.github.io/radiant-leader-hub/feedback/</span>
+    </section>
+    <section class="card glass-bloom" aria-labelledby="r-h">
+      <span class="n">02</span>
+      <span class="label">the responses</span>
+      <h2 class="ttl" id="r-h">What leaders <b>said</b></h2>
+      <p>Every answer lands in the Lead Team's private Google Sheet, with a tab for each role: On-site Leaders, Off-site Leaders, Coaches and Lead Team.</p>
+      <ul><li>one tab per role</li><li>private to the lead team</li></ul>
+      <div class="acts"><span class="label">open it from the lead team's google drive</span></div>
+    </section>
+  </div>
+
+  <div class="note">
+    <details class="glass-bloom">
+      <summary><h3 class="ttl">Editing the form <b>later</b></h3><span class="more"></span></summary>
+      <ol>
+        <li>Questions live in the <code>SECTIONS</code> list in the survey's <code>index.html</code> script. Each question has an id, a label (the Sheet column header), a type, a prompt and an optional show rule.</li>
+        <li>The live form is the <code>index.html</code> in the <code>feedback</code> folder of this site. Never change or remove <code>SHEET_ENDPOINT</code>.</li>
+        <li>If <code>Code.gs</code> changes, update it in the Sheet, then in Apps Script go to Deploy, Manage deployments, click the pencil, choose New version and click Deploy. Never choose New deployment, because it changes the URL and the form stops saving responses.</li>
+        <li>Before each new semester, delete or rename last semester's tabs in the Sheet. Fresh tabs are created with the first new response.</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
+<footer class="sitefoot">
+  <img src="../assets/img/rs.png" alt="Radiant Sisters" width="46" height="46">
+  <p class="verse">"Those who look to him are radiant, and their faces shall never be ashamed."</p>
+  <span class="label">psalm 34:5 &middot; esv</span>
+</footer>
+</main>
+<div class="toast glass-bloom" id="toast" role="status" aria-live="polite"><i>&#10003;</i>link copied</div>
+<script>
+{
+  const s=()=>document.body.classList.toggle("scrolled",scrollY>60);addEventListener("scroll",s,{passive:true});s();
+  const btn=document.getElementById('copy'), url=document.getElementById('formurl').textContent.trim(), toast=document.getElementById('toast');
+  const show=(t)=>{toast.lastChild.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800);};
+  btn.addEventListener('click',()=>{
+    try{navigator.clipboard.writeText(url).then(()=>show('link copied'),()=>{selectUrl();show('link selected, copy it');});}
+    catch(e){selectUrl();show('link selected, copy it');}
+  });
+  function selectUrl(){const r=document.createRange();r.selectNodeContents(document.getElementById('formurl'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
+}
+</script>
+</body>
+</html>
