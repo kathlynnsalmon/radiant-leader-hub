@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radiant Social Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pinyon+Script&family=Anton&family=IBM+Plex+Mono:wght@500&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#4A4AE8; --peri:#9BADD5; --beige:#E2D3B6; --green:#257343;
+  --pink:#E9B8C0; --rose:#D37A8F; --red:#D63B24;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);}
+body{margin:0;background:#120E1E;color:#F4EDE6;
+  font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:0 clamp(20px,5vw,34px);}
+
+/* ===== NIGHT RAIL ===== */
+.rail{position:fixed;left:max(10px,env(safe-area-inset-left,0px));
+  top:calc(env(safe-area-inset-top,0px) + 80px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
+  width:3px;border-radius:2px;z-index:40;
+  background:linear-gradient(180deg,#F3E6CE 0%,#E2D3B6 12%,#EFC9C4 26%,#D37A8F 40%,
+    #D63B24 54%,#A82A19 64%,#E9B8C0 78%,#4A4AE8 92%,#241B36 100%);opacity:.85;}
+.rail-dot{position:absolute;left:50%;top:0;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:3px solid var(--red);transform:translate(-50%,-50%);transition:top .12s linear;}
+.rail-time{position:absolute;left:16px;top:0;transform:translateY(-50%);
+  font-family:'Pinyon Script',cursive;font-size:21px;white-space:nowrap;
+  color:var(--railink,#C4301D);transition:top .12s linear,color .2s ease;}
+@media (max-width:900px){.rail{display:none;}}
+
+/* ===== SECTION ATMOSPHERES ===== */
+.hour{position:relative;padding:clamp(56px,9vw,104px) 0;overflow:hidden;}
+.a-dawn{background:linear-gradient(175deg,#FFFDF8 0%,#FAF2E4 100%);color:#1B1310;}
+.a-beige{background:linear-gradient(172deg,#FAF3E4 0%,#F1E4CB 100%);color:#1B1310;}
+.a-morning{background:linear-gradient(170deg,#FDF8EC 0%,#F6EAD6 58%,#EFD8C6 100%);color:#1B1310;}
+.a-dusk{background:linear-gradient(168deg,#F5E1D0 0%,#EFC7C2 55%,#E4ADB2 100%);color:#2B1016;}
+.a-rose{background:linear-gradient(165deg,#E6ADB2 0%,#D8889A 60%,#C7627C 100%);color:#2B1016;}
+.a-red{background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 60%),
+  linear-gradient(168deg,#C4301D 0%,#A2271A 55%,#7E1E14 100%);color:#fff;}
+.a-pink{background:linear-gradient(170deg,#F5D5D9 0%,#EABBC1 55%,#DFA5AF 100%);color:#2B1016;}
+.a-night{background:linear-gradient(170deg,#241B36 0%,#191327 55%,#100C1B 100%);color:#F2EBE4;}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;color:#fff;
+  min-height:min(96vh,780px);display:flex;align-items:center;
+  padding:clamp(70px,12vw,120px) 0;}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center 44%;
+  filter:saturate(1.06) contrast(1.03);}
+.hero-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(14,9,22,.52) 0%,rgba(14,9,22,.08) 32%,rgba(120,26,18,.36) 64%,rgba(18,14,30,.94) 100%);}
+.hero-scrim{position:absolute;left:0;right:0;top:16%;height:58%;
+  background:radial-gradient(62% 56% at 50% 50%,rgba(10,6,16,.58) 0%,rgba(10,6,16,.3) 56%,rgba(10,6,16,0) 100%);}
+.hero .wrap{position:relative;z-index:3;text-align:center;text-shadow:0 1px 20px rgba(8,4,14,.55);}
+.hero-eyebrow{font-size:clamp(10px,1.8vw,12px);letter-spacing:.3em;font-weight:600;opacity:.85;}
+.hero h1{margin:18px 0 0;font-weight:400;font-size:clamp(66px,16vw,150px);line-height:.86;}
+.hero .onenight{margin:2px 0 0;font-size:clamp(20px,4.6vw,40px);font-weight:600;letter-spacing:.2em;}
+.hero-kind{margin:26px 0 0;font-size:clamp(10px,1.8vw,12px);letter-spacing:.26em;font-weight:600;opacity:.82;}
+.hero-clock{margin:clamp(30px,5vw,44px) auto 0;max-width:560px;}
+.hc-rail{height:3px;border-radius:2px;background:linear-gradient(90deg,#F3E6CE 0%,#E2D3B6 12%,
+  #D37A8F 34%,#D63B24 54%,#A82A19 64%,#E9B8C0 80%,#4A4AE8 94%,#241B36 100%);}
+.hc-marks{display:flex;justify-content:space-between;margin-top:10px;
+  font-size:clamp(9px,1.7vw,11px);letter-spacing:.12em;font-weight:600;opacity:.8;}
+
+
+/* titles in caps, everything that is not a title in lowercase */
+h2,h3{text-transform:uppercase;letter-spacing:.005em;}
+h2{max-width:24ch;}
+figcaption,.panel-h,.gv-l,.ck-l,.hero-eyebrow,.hero-kind,.cm-t,
+.gc-grid b,.fact i,footer p,.costnote b,.hc-marks,.stamp,.ch-l,
+.campus em,.campus strong{text-transform:lowercase;letter-spacing:.1em;}
+.campus strong{letter-spacing:.04em;}
+.stamp,.ch-l,.rail-time{letter-spacing:0;}
+.hero-eyebrow,.hero-kind{letter-spacing:.2em;}
+
+
+/* roles with script names */
+.roles b{width:230px;}
+.who{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:24px;
+  color:var(--red);line-height:1.1;margin-top:3px;}
+/* layouts */
+figure.layout{margin:18px 0 22px;}
+figure.layout img{height:auto;object-fit:initial;border-radius:10px;}
+/* team crop */
+.pair figure.teamcrop img{object-position:center 26%;}
+
+/* ONE CASE RULE: titles in caps, everything else in lowercase */
+body{text-transform:lowercase;}
+h2,h3,.ch-n,.ch-m,.onenight{text-transform:uppercase;}
+.hero h1,.campus .script,footer .script,.endr,.gc-title{text-transform:none;}
+
+/* ===== HEADINGS ===== */
+.clock-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.ch-n{font-size:clamp(46px,10vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.85;}
+.ch-m{font-size:clamp(15px,3vw,21px);font-weight:700;}
+.ch-l{font-family:'Pinyon Script',cursive;font-size:clamp(20px,3.6vw,28px);opacity:.78;margin-left:12px;}
+.stamp{font-family:'Pinyon Script',cursive;font-size:clamp(22px,4vw,30px);color:var(--red);
+  display:block;margin-bottom:6px;}
+.a-red .stamp,.a-night .stamp{color:var(--pink);}
+h2{margin:0 0 14px;font-weight:600;font-size:clamp(27px,5vw,42px);line-height:1.08;
+  letter-spacing:-.02em;max-width:20ch;}
+.lead{margin:0 0 26px;max-width:56ch;font-size:clamp(16px,2.1vw,18px);opacity:.86;}
+h3{margin:34px 0 12px;font-size:19px;font-weight:700;letter-spacing:.01em;}
+.micro{margin:20px 0 0;font-size:15px;opacity:.68;max-width:58ch;}
+.pull{margin:30px 0 0;padding-top:16px;border-top:2px solid var(--red);
+  font-size:clamp(17px,2.3vw,20px);font-weight:500;max-width:56ch;}
+.a-red .pull,.a-night .pull{border-top-color:rgba(255,255,255,.5);}
+.flag{margin:24px 0 0;border-left:3px solid var(--red);padding:2px 0 2px 16px;
+  font-size:15.5px;opacity:.85;max-width:58ch;}
+.a-red .flag{border-left-color:#fff;opacity:.95;}
+
+/* ===== CLOCK MAP ===== */
+.cmap{margin:6px 0 30px;}
+.cmap a{display:flex;align-items:center;gap:14px;padding:13px 2px;
+  border-bottom:1px solid rgba(27,19,16,.12);text-decoration:none;color:inherit;}
+.cmap a:hover b{text-decoration:underline;}
+.cm-t{width:86px;flex:none;font-size:14px;font-weight:700;letter-spacing:.03em;}
+.cm-d{width:11px;height:11px;border-radius:50%;flex:none;}
+.cm-w{flex:1;min-width:0;}
+.cm-w b{display:block;font-size:16.5px;font-weight:700;}
+.cm-w i{display:block;font-style:normal;font-size:14.5px;opacity:.62;}
+.facts{display:flex;flex-wrap:wrap;gap:26px;padding-top:20px;border-top:2px solid #1B1310;}
+.fact b{display:block;font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1;}
+.fact i{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;opacity:.6;margin-top:5px;font-weight:600;}
+
+/* ===== GAP VIZ ===== */
+.gap{display:flex;align-items:flex-end;gap:10px;height:150px;margin:8px 0 26px;}
+.gv-p{width:12.5%;min-width:64px;height:46px;background:var(--peri);color:#1B2438;
+  border-radius:7px;padding:0 0 0 10px;display:flex;flex-direction:column;justify-content:center;}
+.gv-a{flex:1;height:100%;background:var(--red);color:#fff;border-radius:7px;
+  padding-left:18px;display:flex;flex-direction:column;justify-content:center;}
+.gv-n{font-size:22px;font-weight:700;line-height:1;letter-spacing:-.02em;}
+.gv-a .gv-n{font-size:clamp(40px,9vw,64px);}
+.gv-l{font-size:10px;letter-spacing:.18em;font-weight:700;opacity:.85;margin-top:4px;}
+.gv-a .gv-l{font-size:12px;margin-top:8px;}
+.swap div{display:flex;align-items:center;gap:14px;padding:12px 0;
+  border-bottom:1px solid rgba(27,19,16,.12);flex-wrap:wrap;}
+.sw-was{width:200px;flex:none;opacity:.5;text-decoration:line-through;font-size:15px;}
+.sw-is{flex:1;min-width:200px;font-weight:600;font-size:16.5px;}
+
+.costnote{background:rgba(226,211,182,.55);border-radius:12px;padding:22px 20px;margin-top:26px;max-width:58ch;}
+.costnote b{display:block;font-size:11px;letter-spacing:.2em;color:#6A5433;margin-bottom:8px;}
+.costnote p{margin:0;font-size:16px;}
+
+/* ===== LISTS / TABLES ===== */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 46px;
+  border-bottom:1px solid rgba(27,19,16,.12);font-size:16px;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:27px;height:27px;
+  border-radius:50%;background:#1B1310;color:#FAF3E4;font-size:13px;font-weight:700;
+  display:grid;place-items:center;}
+.rows{margin:0;padding:0;list-style:none;}
+.rows li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid rgba(27,19,16,.12);
+  align-items:baseline;flex-wrap:wrap;}
+.rows b{width:190px;flex:none;font-weight:700;font-size:15.5px;}
+.rows i{flex:1;min-width:200px;font-style:normal;font-size:15.5px;opacity:.72;}
+.a-red .rows li,.a-night .rows li{border-bottom-color:rgba(255,255,255,.18);}
+.a-red .rows i,.a-night .rows i{opacity:.8;}
+
+/* run sheet */
+.run{margin:0;padding:0;list-style:none;}
+.run li{display:grid;grid-template-columns:72px 1fr 68px 170px;gap:14px;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);}
+.run .t{font-weight:700;}
+.run .e{font-size:16.5px;}
+.run .d{font-size:14px;opacity:.65;}
+.run .r{font-size:14px;opacity:.75;}
+.run li.big{background:rgba(255,255,255,.08);border-radius:6px;padding-left:10px;padding-right:10px;}
+.run li.big .e{font-size:19px;font-weight:600;}
+.songs{margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.2);
+  display:flex;flex-wrap:wrap;gap:8px 28px;}
+.songs span{font-family:'Pinyon Script',cursive;font-size:23px;opacity:.9;}
+@media (max-width:720px){
+  .run li{grid-template-columns:64px 1fr;}
+  .run .d,.run .r{grid-column:2;font-size:13px;}
+}
+
+/* ===== CAMPUS ===== */
+.campuses{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px;}
+.campus{border-radius:8px;padding:12px 16px;color:#fff;text-align:center;flex:1 1 140px;}
+.campus .script{display:block;font-size:22px;line-height:1;}
+.campus em{display:block;font-style:normal;font-size:9px;letter-spacing:.2em;opacity:.85;font-weight:600;}
+.campus strong{display:block;font-size:12px;letter-spacing:.05em;margin-top:8px;}
+.c-peri{background:var(--peri);color:#1B2438;} .c-rose{background:var(--rose);}
+.c-red{background:var(--red);} .c-violet{background:var(--violet);} .c-green{background:var(--green);}
+
+/* ===== CARDS ===== */
+.gamecard{background:rgba(255,255,255,.72);border-radius:14px;padding:clamp(22px,4vw,32px);color:#2B1016;}
+.gc-title{font-size:clamp(34px,7vw,58px);line-height:.95;color:#9C2F1B;}
+.gc-rule{height:2px;width:110px;background:#C7627C;margin:14px 0;}
+.gc-how{font-size:17px;max-width:44ch;}
+.gc-grid{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;padding-top:16px;
+  border-top:1px solid rgba(43,16,22,.18);}
+.gc-grid b{display:block;font-size:10px;letter-spacing:.2em;opacity:.55;}
+.gc-grid i{display:block;font-style:normal;font-size:15.5px;font-weight:600;margin-top:4px;}
+.cookie{background:rgba(255,255,255,.66);border-radius:14px;padding:clamp(22px,4vw,30px);
+  color:#2B1016;margin-bottom:24px;}
+.ck-n{font-size:clamp(52px,12vw,88px);font-weight:700;letter-spacing:-.035em;line-height:.9;color:#B8324A;}
+.ck-l{font-size:12px;letter-spacing:.24em;font-weight:700;opacity:.55;margin-top:4px;}
+.ck-note{margin:14px 0 0;font-size:16px;max-width:46ch;}
+.verdict{font-size:clamp(24px,5vw,38px);font-weight:600;line-height:1.16;margin:6px 0 28px;letter-spacing:-.015em;}
+.verdict span{display:block;font-family:'Pinyon Script',cursive;font-weight:400;
+  font-size:clamp(30px,7vw,52px);color:var(--pink);letter-spacing:0;margin-top:6px;}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.panel{border-radius:12px;padding:22px 20px;border:1px solid rgba(255,255,255,.26);}
+.panel-keep{background:rgba(37,115,67,.5);} .panel-change{background:rgba(214,59,36,.52);}
+.panel-h{font-size:11px;letter-spacing:.24em;font-weight:700;margin-bottom:12px;opacity:.9;}
+.panel ul{margin:0;padding:0;list-style:none;}
+.panel li{font-size:15.5px;line-height:1.45;padding:9px 0;border-top:1px solid rgba(255,255,255,.2);}
+.panel li:first-child{border-top:none;padding-top:0;}
+
+/* ===== CHECKLIST ===== */
+.checks{margin:0;padding:0;list-style:none;}
+.checks li{display:flex;gap:15px;align-items:flex-start;padding:15px 0;
+  border-bottom:1px solid rgba(27,19,16,.12);}
+.box{width:19px;height:19px;border:2px solid var(--red);border-radius:3px;flex:none;margin-top:3px;}
+.checks b{display:block;font-size:16.5px;}
+.checks i{display:block;font-style:normal;font-size:14.5px;opacity:.62;margin-top:2px;}
+
+/* ===== PHOTOS ===== */
+figure{margin:26px 0;}
+figure img{width:100%;display:block;border-radius:12px;object-fit:cover;}
+figure.wide img{height:clamp(200px,34vw,330px);object-position:center 30%;}
+figure.preshowcrop img{object-position:center 58%;}
+figure.cookiecrop img{object-position:center 78%;}
+figure.crowdcrop img{object-position:center 74%;}
+figcaption{margin-top:9px;font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.5;}
+.a-red figcaption,.a-night figcaption{opacity:.7;}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:26px 0;}
+.pair figure{margin:0;}
+.pair img{height:clamp(190px,26vw,250px);}
+
+/* ===== NIGHT SECTION ===== */
+.night-photo{position:absolute;inset:0;background-size:cover;background-position:center 56%;}
+.night-veil{position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(14,10,24,.93) 0%,rgba(14,10,24,.88) 38%,rgba(14,10,24,.58) 60%,rgba(10,7,18,.92) 100%);}
+.a-night .wrap{position:relative;z-index:2;}
+
+footer{padding:52px 0 clamp(26px,6vw,44px);text-align:center;}
+footer .endr{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;
+  display:grid;place-items:center;font-weight:600;font-size:23px;margin:0 auto 12px;}
+footer .script{font-size:42px;color:var(--red);line-height:1;}
+footer p{margin:14px 0 0;font-size:13px;letter-spacing:.12em;opacity:.55;font-weight:600;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+
+/* ===== HUB LINK ===== */
+.hublink{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(18px,env(safe-area-inset-left,0px));
+  color:#fff;text-decoration:none;font-size:12px;letter-spacing:.16em;font-weight:600;
+  padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(14,9,22,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.hublink:hover{background:rgba(14,9,22,.6);}
+.hublink:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
+/* ===== SMALL GROUPS ADDITIONS ===== */
+.sg-photo{background-position:center 30%;}
+.sg-veil{background:linear-gradient(180deg,rgba(14,9,22,.55) 0%,rgba(14,9,22,.1) 30%,rgba(150,52,82,.42) 64%,rgba(18,14,30,.94) 100%);}
+.sg-rail{background:linear-gradient(90deg,#F3E6CE 0%,#E2D3B6 14%,#E9B8C0 34%,#D37A8F 52%,#B8324A 70%,#4A4AE8 90%,#241B36 100%);}
+.sg-stamp{color:#B8324A;}
+.sg-gv{background:#B8324A;}
+.sg-gv .gv-n{font-size:clamp(30px,7vw,52px);}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px;}
+.term{border-radius:8px;padding:14px 16px;text-align:center;flex:1 1 150px;}
+.term .script{display:block;font-size:30px;line-height:1;}
+.term strong{display:block;font-size:12px;letter-spacing:.06em;margin-top:8px;}
+.t-fall{background:var(--rose);color:#2B1016;} .t-spring{background:var(--pink);color:#2B1016;} .t-summer{background:var(--beige);color:#2B1016;}
+.tablemap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.4vw,12px);margin:8px 0 0;max-width:620px;}
+.tablemap span{aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,var(--rose) 35% 100%);}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px;}
+.chain div{background:rgba(255,255,255,.66);border-radius:12px;padding:16px 14px;color:#2B1016;position:relative;}
+.chain .script{display:block;font-size:26px;line-height:1;color:#B8324A;}
+.chain b{display:block;font-size:13px;letter-spacing:.08em;margin-top:8px;}
+.chain i{display:block;font-style:normal;font-size:14px;opacity:.72;margin-top:4px;line-height:1.35;}
+@media (max-width:720px){.chain{grid-template-columns:repeat(2,minmax(0,1fr));}.tablemap{grid-template-columns:repeat(6,minmax(0,1fr));}}
+.term strong,.chain b{text-transform:lowercase;}
+.term .script,.chain .script{text-transform:none;}
+
+/* quote in her words */
+.said{margin:6px 0 0;padding:0;}
+.said p{margin:0;font-size:clamp(22px,3.6vw,31px);line-height:1.3;font-weight:600;letter-spacing:-.015em;max-width:30ch;}
+.said cite{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px;font-style:normal;font-size:12px;letter-spacing:.12em;font-weight:600;opacity:.75;}
+.said cite .script{font-size:30px;color:#B8324A;letter-spacing:0;opacity:1;text-transform:none;}
+
+/* found-a-group mockups */
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end;margin:14px 0 8px;}
+.find{margin:0;min-width:0;}
+.find figcaption{text-align:center;}
+.phone{background:#fff;border-radius:30px;border:9px solid #1B1310;overflow:hidden;color:#1B1310;max-width:290px;margin:0 auto;
+  box-shadow:0 18px 40px rgba(27,19,16,.18);}
+.ig-top{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;}
+.ig-top b{flex:1;font-weight:700;}
+.ig-top i{font-style:normal;opacity:.6;}
+.ig-av{width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;
+  box-shadow:0 0 0 2px #fff,0 0 0 3.5px #D63B24;}
+.ig-img{aspect-ratio:1;max-width:100%;background:linear-gradient(160deg,#E6ADB2 0%,#C7627C 55%,#7E1E14 100%);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;}
+.ig-img .script{font-size:52px;line-height:.9;text-transform:none;}
+.ig-img strong{font-size:15px;letter-spacing:.22em;text-transform:uppercase;}
+.ig-img em{font-style:normal;font-size:10.5px;letter-spacing:.14em;opacity:.9;margin-top:6px;}
+.ig-cap{padding:10px 12px 14px;font-size:13px;line-height:1.4;}
+.dir{background:#fff;border-radius:16px;padding:20px;color:#1B1310;box-shadow:0 18px 40px rgba(27,19,16,.14);max-width:300px;margin:0 auto;}
+.dir-tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;font-weight:700;background:var(--pink);color:#2B1016;padding:4px 10px;border-radius:999px;}
+.dir-name{font-family:'Pinyon Script',cursive;font-size:38px;line-height:1.1;margin-top:12px;color:#B8324A;text-transform:none;}
+.dir-sub{font-size:13px;opacity:.65;}
+.dir ul{list-style:none;margin:14px 0 16px;padding:0;}
+.dir li{display:flex;gap:12px;padding:8px 0;border-top:1px solid rgba(27,19,16,.1);font-size:13.5px;}
+.dir li b{width:52px;flex:none;}
+.dir li i{font-style:normal;opacity:.75;}
+.dir-btn{display:block;text-align:center;background:#1B1310;color:#FAF3E4;border-radius:999px;padding:10px;font-size:13px;font-weight:700;letter-spacing:.06em;}
+.slide{aspect-ratio:16/10;max-width:100%;border-radius:10px;background:radial-gradient(80% 70% at 50% 0%,#3A2550 0%,#191327 70%);color:#F4EDE6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:14px;
+  box-shadow:0 18px 40px rgba(27,19,16,.2);}
+.slide .script{font-size:clamp(38px,5vw,52px);line-height:.95;color:var(--pink);text-transform:none;}
+.slide strong{font-size:14px;letter-spacing:.24em;text-transform:uppercase;}
+.slide em{font-style:normal;font-size:10.5px;letter-spacing:.16em;opacity:.8;margin-top:8px;}
+.slide small{font-size:10px;letter-spacing:.1em;opacity:.6;margin-top:10px;}
+@media (max-width:760px){.finds{grid-template-columns:minmax(0,1fr);gap:28px;}.slide{max-width:420px;margin:0 auto;}}
+
+/* floor plan */
+.planfig svg{width:100%;height:auto;display:block;font-family:'Archivo',system-ui,sans-serif;}
+
+/* chats */
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:8px 0 4px;}
+@media (max-width:680px){.phones{grid-template-columns:minmax(0,1fr);}}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(27,19,16,.08);background:#FBF8F4;}
+.chat-top b{display:block;font-size:13.5px;text-transform:none;}
+.chat-top i{display:block;font-style:normal;font-size:11px;opacity:.55;}
+.chat-av{width:32px;height:32px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;}
+.chat-av.lt{background:#1B1310;}
+.chat-body{padding:12px 12px 16px;display:flex;flex-direction:column;gap:7px;min-height:300px;}
+.ts{text-align:center;font-size:10.5px;opacity:.45;margin:2px 0 4px;}
+.msg{max-width:82%;padding:8px 12px;border-radius:18px;font-size:13.5px;line-height:1.35;background:#ECE8E4;align-self:flex-start;border-bottom-left-radius:6px;}
+.msg span{display:block;font-size:10.5px;font-weight:700;opacity:.55;margin-bottom:2px;}
+.msg.me{background:#B8324A;color:#fff;align-self:flex-end;border-bottom-left-radius:18px;border-bottom-right-radius:6px;}
+.chainline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 8px;}
+.chainline span{background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:#2B1016;}
+.chainline i{font-style:normal;color:#B8324A;font-weight:700;}
+
+/* instagram profile mock */
+.ig-bar{text-align:center;padding:10px 12px 6px;font-size:13.5px;text-transform:none;}
+.ig-bar b{text-transform:none;}
+.ig-head{display:flex;align-items:center;gap:12px;padding:6px 12px;}
+.ig-logo{width:58px;height:58px;border-radius:50%;background:#E9B8C0;color:#D63B24;display:grid;place-items:center;flex:none;
+  font-family:'Pinyon Script',cursive;font-size:30px;text-transform:none;font-weight:400;}
+.ig-stats{min-width:0;}
+.ig-stats strong{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;}
+.ig-stats div{display:flex;gap:10px;margin-top:4px;}
+.ig-stats span{font-size:10.5px;line-height:1.2;}
+.ig-stats span b{display:block;font-size:13px;}
+.ig-bio{padding:6px 12px 2px;font-size:11.5px;line-height:1.4;text-transform:none;}
+.ig-bio i{display:block;font-style:normal;opacity:.55;}
+.ig-bio u{text-decoration:none;color:#3B5FD9;}
+.ig-hl{display:flex;gap:12px;padding:8px 12px 10px;}
+.ig-hl span{width:40px;height:40px;border-radius:50%;border:2px solid #E5E0DB;display:grid;place-items:center;font-size:9.5px;font-weight:700;
+  background:radial-gradient(circle,#3A2550,#120E1E);color:#fff;}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.ig-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+/* groupme style */
+.chat-av.gm{border-radius:8px;background:#E9B8C0;color:#D63B24;font-size:5.5px;letter-spacing:.02em;width:34px;height:34px;}
+.gmb{gap:12px;}
+.gm-msg{display:flex;gap:8px;align-items:flex-start;}
+.gm-av{width:26px;height:26px;border-radius:50%;flex:none;background:linear-gradient(135deg,#E9B8C0,#D37A8F);}
+.gm-msg > div{background:#F1EEEA;border-radius:14px;padding:8px 11px;min-width:0;}
+.gm-msg b{display:block;font-size:11px;}
+.gm-msg p{margin:2px 0 0;font-size:13px;line-height:1.35;}
+.gm-msg em{display:inline-block;font-style:normal;font-size:11px;border:1px solid rgba(27,19,16,.15);border-radius:999px;padding:1px 8px;margin-top:6px;background:#fff;}
+
+/* ===== SOCIAL MEDIA ADDITIONS ===== */
+.soc-veil{background:linear-gradient(180deg,rgba(14,9,22,.55) 0%,rgba(14,9,22,.1) 30%,rgba(52,51,184,.45) 64%,rgba(18,14,30,.94) 100%);}
+.soc-rail{background:linear-gradient(90deg,#F3E6CE 0%,#9AACD2 22%,#E9B8C0 44%,#D37A8F 60%,#4847E8 80%,#241B36 100%);}
+.soc-stamp{color:#3B3AC4;}
+.soc-split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:start;margin-top:10px;}
+.soc-rows{margin-top:0;}
+@media (max-width:760px){.soc-split{grid-template-columns:minmax(0,1fr);gap:24px;}}
+.soc-note{margin-top:26px;}
+
+/* the real feed */
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 6px;}
+.feed figure{margin:0;min-width:0;}
+.feed img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;box-shadow:0 10px 26px rgba(27,19,16,.14);}
+.feed figcaption{margin-top:8px;font-size:12.5px;line-height:1.35;opacity:.75;}
+.feed figcaption b{display:block;font-size:12px;letter-spacing:.08em;opacity:1;color:#1B1310;}
+@media (max-width:600px){.feed{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* declaration tile */
+.tile{position:relative;aspect-ratio:1;padding-bottom:22px;max-width:100%;background:#FFFFFF;border-radius:6px;padding:22px 22px 0;color:#1E1820;
+  box-shadow:0 18px 40px rgba(27,19,16,.16);display:flex;flex-direction:column;overflow:hidden;text-transform:none;}
+.tile-mark{position:absolute;top:16px;right:16px;width:40px;height:40px;}
+.tile-eyebrow{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;color:#5B5160;display:flex;align-items:center;gap:7px;font-weight:500;}
+.tile-eyebrow i{width:7px;height:7px;background:#4847E8;display:inline-block;}
+.tile-head{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:clamp(30px,4.2vw,38px);line-height:.98;margin-top:16px;color:#1E1820;}
+.tile-head span{display:block;color:#4847E8;}
+.tile-rule{width:42px;height:5px;background:#4847E8;margin:14px 0 10px;}
+.tile-lede{font-family:'Work Sans','Archivo',sans-serif;font-size:13px;line-height:1.4;margin:0;max-width:26ch;}
+.tile-dec{margin:auto -22px 0;background:#4847E8;color:#fff;padding:12px 22px 14px;font-family:'Anton',Impact,sans-serif;font-size:17px;line-height:1.05;}
+.tile-dec small{display:block;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.16em;color:#EEE9E2;margin-bottom:4px;}
+
+/* week */
+.week{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
+.week li{background:rgba(255,255,255,.62);border-radius:12px;padding:14px 12px 16px;min-width:0;}
+.week b{display:block;font-size:13px;letter-spacing:.14em;color:#3B3AC4;}
+.week span{display:block;margin-top:8px;font-size:13.5px;line-height:1.4;}
+.week li.hot{background:#4847E8;color:#fff;}
+.week li.hot b{color:#EEE9E2;}
+@media (max-width:860px){.week{grid-template-columns:minmax(0,1fr);}.week li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline;}.week span{margin-top:0;}}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:640px;margin:10px 0 6px;}
+.story{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;padding:18px 12px 12px;color:#fff;
+  background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(43,16,22,.25);display:flex;flex-direction:column;}
+.st-bar{position:absolute;top:8px;left:10px;right:10px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.85);}
+.story small{font-size:10px;opacity:.9;font-weight:600;}
+.st1{background:linear-gradient(170deg,#5B5AF0,#2B2AA0);justify-content:flex-start;}
+.st2{justify-content:flex-start;}
+.st2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45));}
+.st2 > *{position:relative;z-index:1;}
+.st3{background:linear-gradient(170deg,#C7627C,#7E1E14);}
+.st-big{font-family:'Anton',Impact,sans-serif;font-size:clamp(26px,4vw,34px);line-height:1;margin:auto 0 10px;text-align:center;text-transform:uppercase;}
+.st-sticker{align-self:center;background:#fff;color:#1E1820;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;margin-bottom:auto;}
+.st-text{margin-top:auto;align-self:center;background:rgba(255,255,255,.92);color:#1E1820;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;}
+.st-link{align-self:center;background:#fff;color:#3B3AC4;border-radius:999px;padding:6px 12px;font-size:10.5px;font-weight:700;margin-bottom:auto;}
+@media (max-width:520px){.stories{gap:8px;}.story{border-radius:12px;padding:16px 8px 8px;}.st-sticker,.st-link,.st-text{font-size:9px;}}
+
+/* recap section in radiant blue */
+.a-blue{background:linear-gradient(168deg,#5B5AF0 0%,#4847E8 55%,#3433B8 100%)!important;color:#fff;}
+.a-blue .run li.big{background:rgba(255,255,255,.12);}
+.caption-ex{background:#fff;color:#1E1820;border-radius:14px;padding:18px 20px;margin:26px 0 10px;max-width:620px;}
+.cx-h{font-size:11.5px;letter-spacing:.16em;font-weight:700;color:#3B3AC4;margin-bottom:8px;}
+.caption-ex p{margin:0;font-size:15px;line-height:1.55;}
+
+/* countdown */
+.countdown{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid rgba(43,16,22,.25);}
+.countdown li{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0 12px 22px;}
+.countdown li::before{content:"";position:absolute;left:-8px;top:17px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #C7627C;}
+.countdown li.hot::before{background:#D63B24;border-color:#D63B24;}
+.countdown b{font-size:13px;letter-spacing:.12em;}
+.countdown span{font-size:15px;}
+@media (max-width:520px){.countdown li{grid-template-columns:minmax(0,1fr);gap:2px;}}
+
+/* story ideas */
+.sideas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:12px 0 6px;}
+.sideas figure{margin:0;min-width:0;}
+.sideas figcaption{margin-top:8px;font-size:12px;line-height:1.35;opacity:.8;}
+.sideas figcaption b{display:block;font-size:11.5px;letter-spacing:.14em;opacity:1;}
+.si{padding:16px 9px 10px;border-radius:14px;justify-content:center;gap:8px;}
+.si::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.3));pointer-events:none;}
+.si > *{position:relative;z-index:1;}
+.si > small{position:absolute;top:14px;left:10px;font-size:8.5px;}
+.si-blue{background:linear-gradient(170deg,#5B5AF0,#2B2AA0);}
+.si-rose{background:linear-gradient(170deg,#E6ADB2,#C7627C);}
+.si-sky{background:linear-gradient(170deg,#C9D3EA,#9AACD2);}
+.si .st-big{font-size:clamp(18px,2vw,24px);margin:0;}
+.si-card,.si-count,.si-poll,.si-q{background:#fff;color:#1E1820;border-radius:10px;padding:8px 9px;font-size:10px;line-height:1.35;display:flex;flex-direction:column;gap:2px;}
+.si-card b,.si-poll b,.si-q b{font-size:10.5px;}
+.si-count{align-items:center;text-align:center;}
+.si-count i{font-style:normal;font-size:9px;opacity:.6;}
+.si-count b{font-size:13px;color:#3B3AC4;}
+.si-count em{font-style:normal;font-size:9px;background:#EEF0FB;border-radius:6px;padding:3px 6px;margin-top:3px;color:#3B3AC4;font-weight:700;}
+.si-poll{text-align:center;gap:5px;}
+.si-poll span{border:1px solid rgba(30,24,32,.15);border-radius:999px;padding:4px 6px;font-weight:700;}
+.si-text{align-self:center;background:rgba(255,255,255,.92);color:#2B1016;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700;text-align:center;}
+.si-post{background:#fff;border-radius:8px;padding:5px;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.2);}
+.si-post img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:5px;display:block;}
+.si-post span{display:block;font-size:8.5px;font-weight:700;color:#1E1820;margin-top:4px;text-transform:none;}
+.si-verse{background:rgba(255,255,255,.9);color:#1E1820;border-radius:10px;padding:10px;text-align:center;}
+.si-verse p{margin:0;font-size:11px;line-height:1.4;font-weight:600;text-transform:none;}
+.si-verse span{display:block;margin-top:6px;font-size:8px;letter-spacing:.1em;color:#5B5160;text-transform:none;}
+.si-q{text-align:center;}
+.si-q span{background:#F1EEEA;border-radius:6px;padding:6px;opacity:.6;margin-top:4px;}
+@media (max-width:900px){.sideas{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:420px){.sideas{gap:8px;}}
+.si > .st-bar{position:absolute;}
+.si .st-big{font-size:clamp(15px,1.55vw,20px);overflow-wrap:anywhere;}
+.si .st-big{font-size:clamp(13px,1.3vw,17px);overflow-wrap:normal;}
+
+/* ===== SITE NAV ===== */
+.sitenav{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);
+  background:rgba(20,14,30,.72);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);}
+.sn-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;height:56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.sn-brand{display:flex;align-items:baseline;gap:9px;color:#fff;text-decoration:none;flex:none;}
+.sn-brand span{font-family:'Pinyon Script',cursive;font-size:29px;line-height:1;text-transform:none;font-weight:400;}
+.sn-brand em{font-style:normal;font-size:10.5px;letter-spacing:.18em;font-weight:600;opacity:.72;text-transform:lowercase;}
+.sn-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.sn-links::-webkit-scrollbar{display:none;}
+.sn-links a{color:rgba(255,255,255,.84);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;
+  padding:8px 13px;border-radius:999px;white-space:nowrap;text-transform:lowercase;transition:background .15s ease;}
+.sn-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.sn-links a[aria-current="page"]{background:#fff;color:#1B1310;}
+.sn-links a:focus-visible,.sn-brand:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.rail{top:calc(env(safe-area-inset-top,0px) + 96px)!important;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
+@media (max-width:720px){.sn-brand em{display:none;}.sn-in{flex-wrap:wrap;height:auto;padding-block:8px 6px;gap:2px 8px;}
+  .sn-brand span{font-size:26px;}.sn-links{margin-left:0;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);}
+  .sn-links a{padding:7px 11px;font-size:12.5px;}.rail{top:calc(env(safe-area-inset-top,0px) + 120px)!important;}}
+@media (prefers-reduced-motion:reduce){.sn-links a{transition:none;}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F6EDE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1517" media="(prefers-color-scheme: dark)">
+<script>try{var m=localStorage.getItem("mode");document.documentElement.dataset.mode=m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/playbook.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="disc" href="../index.html" aria-label="Radiant leader hub home"><img src="../assets/img/rs.png" alt="" width="34" height="34"></a>
+  <nav class="dock" aria-label="Main"><a href="../index.html">home</a><a href="../one-night/index.html">one night</a><a href="../small-groups/index.html">small groups</a><a href="../social-media/index.html" aria-current="page">social media</a><a href="../feedback/index.html">leader feedback</a></nav>
+</header>
+<nav class="tabbar" aria-label="Main"><a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/></svg><span>home</span></a><a href="../one-night/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z"/></svg><span>one night</span></a><a href="../small-groups/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4.2" r="1.6"/><circle cx="12" cy="19.8" r="1.6"/><circle cx="4.2" cy="12" r="1.6"/><circle cx="19.8" cy="12" r="1.6"/></svg><span>groups</span></a><a href="../social-media/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.4"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg><span>social</span></a><a href="../feedback/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span>feedback</span></a></nav>
+
+
+<div class="rail" aria-hidden="true"><div class="rail-dot" id="dot"></div><div class="rail-time" id="rtime">Every post</div></div>
+
+<header class="hero" data-rail="#F7EFE6">
+  <div class="hero-photo" style="background-image:url(../assets/img/65fba4bd7d2b.jpg);background-position:center 40%"></div>
+  <div class="hero-veil soc-veil"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <p class="hero-eyebrow">CELEBRATION CHURCH &nbsp;&middot;&nbsp; @CELEBRATION.RADIANT &nbsp;&middot;&nbsp; INSTAGRAM</p>
+    <h1 class="ttl">Radiant Social <span class="end"><b>Media</b><i class="mk" aria-hidden="true"></i></span></h1>
+    <p class="hero-kind">for the sisters who post for radiant</p>
+    <div class="hero-clock">
+      <div class="hc-rail soc-rail"></div>
+      <div class="hc-marks"><span>plan</span><span>make</span><span>capture</span><span>post</span><span>reply</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hour a-dawn" id="map" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">The whole account</span>
+    <h2 class="ttl">How we run Radiant <span class="end"><b>online</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Ordered the way a post actually happens: who runs the account, what it looks like, the week around a Wednesday night, the build-up to a big night, and what to do after something goes live.</p>
+    <nav class="cmap">
+      <a href="#before"><span class="cm-t">BEFORE</span><span class="cm-d" style="background:var(--beige)"></span><span class="cm-w"><b>The account, and who runs it</b><i>@celebration.radiant, the group chat, the rules</i></span></a>
+      <a href="#look"><span class="cm-t">THE LOOK</span><span class="cm-d" style="background:#9AACD2"></span><span class="cm-w"><b>What a Radiant post looks like</b><i>The real feed, the declaration layout</i></span></a>
+      <a href="#week"><span class="cm-t">THE WEEK</span><span class="cm-d" style="background:#EFD0B4"></span><span class="cm-w"><b>A week on the account</b><i>Built around Wednesday night</i></span></a>
+      <a href="#storyideas"><span class="cm-t">ALL WEEK</span><span class="cm-d" style="background:var(--pink)"></span><span class="cm-w"><b>Story ideas for the week</b><i>Countdowns, polls, verses, question boxes</i></span></a>
+      <a href="#capture"><span class="cm-t">6:00 PM</span><span class="cm-d" style="background:var(--rose)"></span><span class="cm-w"><b>Capture the night</b><i>The shot list, and who asks permission</i></span></a>
+      <a href="#stories"><span class="cm-t">7:00 PM</span><span class="cm-d" style="background:#C7627C"></span><span class="cm-w"><b>Stories while it happens</b><i>Light, quick, in the moment</i></span></a>
+      <a href="#recap"><span class="cm-t">THURSDAY</span><span class="cm-d" style="background:#4847E8"></span><span class="cm-w"><b>The recap post</b><i>Step by step, caption to highlight</i></span></a>
+      <a href="#bignight"><span class="cm-t">WEEKS OUT</span><span class="cm-d" style="background:var(--pink)"></span><span class="cm-w"><b>Building up a big night</b><i>The countdown One Night used</i></span></a>
+      <a href="#after"><span class="cm-t">AFTER</span><span class="cm-d" style="background:#2A2140"></span><span class="cm-w"><b>Comments, DMs and what to track</b><i>Reply, pass along, learn</i></span></a>
+    </nav>
+    <div class="facts">
+      <div class="fact"><b>ONE</b><i>ACCOUNT</i></div>
+      <div class="fact"><b>ALL WEEK</b><i>ON THE ACCOUNT</i></div>
+      <div class="fact"><b>THREE</b><i>PLACES THEMES COME FROM</i></div>
+      <div class="fact"><b>EIGHT</b><i>WEEKS OUT FOR A BIG NIGHT</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="hour a-beige" id="before" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">Before you post</span>
+    <h2 class="ttl">The account is the front <span class="end"><b>door</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Instagram is where a lot of women see Radiant for the first time. The bio says the whole point in one line: join us for small groups on Wednesdays. Every post should make that easier to do.</p>
+    <div class="soc-split">
+      <figure class="find">
+        <div class="phone ig">
+          <div class="ig-bar"><b>celebration.radiant</b></div>
+          <div class="ig-head">
+            <span class="ig-logo">RS</span>
+            <div class="ig-stats"><strong>RADIANT SISTERS</strong></div>
+          </div>
+          <div class="ig-bio"><i>community</i>JOIN US FOR SMALL GROUPS ON WEDNESDAYS!!!<br>hosted by <u>@txcelebration</u> across multiple locations<br><u>linktr.ee/celebration.radiant</u></div>
+          <div class="ig-hl"><span>2026</span><span>2025</span><span>2024</span></div>
+          <div class="ig-grid"><img src="../assets/img/8eca1f46dc0e.jpg" alt=""><img src="../assets/img/74f13ce3b456.jpg" alt=""><img src="../assets/img/15555b421b0a.jpg" alt=""><img src="../assets/img/4b09626adcab.jpg" alt=""><img src="../assets/img/a0c24624e0bb.jpg" alt=""><img src="../assets/img/1920f43054c8.jpg" alt=""></div>
+        </div>
+        <figcaption>the profile, @celebration.radiant</figcaption>
+      </figure>
+      <ul class="rows soc-rows">
+        <li><b>Handle</b><i>@celebration.radiant, display name RADIANT SISTERS</i></li>
+        <li><b>Bio</b><i>Says when we meet. Update it each semester if anything changes.</i></li>
+        <li><b>Link</b><i>linktr.ee/celebration.radiant. Keep "Join a Radiant Sisters Group" at the top.</i></li>
+        <li><b>Tag</b><i>@txcelebration. Radiant is hosted by the church, so the church gets tagged.</i></li>
+        <li><b>Highlights</b><i>One per year: 2026, 2025, 2024. Add the year's big nights as they happen.</i></li>
+        <li><b>Questions</b><i>Point anyone with a question to sisters@celebration.church</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hour a-beige" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">Before you post</span>
+    <h2 class="ttl">Who holds <span class="end"><b>what</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Every post goes through one group chat before it goes live. People will rotate, so if a name here changes, the role stays and the next person steps into it.</p>
+    <ul class="rows roles">
+      <li><b>Content creator<span class="who">Kass</span></b><i>Makes the posts, graphics and reels, then sends them to the social group chat before anything goes up.</i></li>
+      <li><b>The group chat<span class="who">Kass, Ashley and Katie</span></b><i>Every post gets decided on together here. If the chat has not said yes, it does not go up.</i></li>
+      <li><b>Posting<span class="who">Katie</span></b><i>Usually the one who posts once the group chat agrees, and the one who adds highlights.</i></li>
+      <li><b>Radiant Coordinator<span class="who">Ashley Self</span></b><i>Radiant across all campuses, including how it shows up online. With Katie, confirms with the church what it is taking over for a big night, and when.</i></li>
+      <li><b>Capture team<span class="who">One per campus</span></b><i>Takes photos and video on Wednesday night and gets them to Kass by Thursday morning.</i></li>
+      <li><b>Campus lead teams<span class="who">Every location</span></b><i>Tell the group chat what is happening at their campus so the account is not only Georgetown.</i></li>
+      <li><b>Church social media team<span class="who">@txcelebration</span></b><i>Radiant runs its own account, but we work alongside the church's team. They take over church-wide moments, stage announcements and the website, and church collabs are made and posted by the church.</i></li>
+    </ul>
+    <div class="costnote soc-note"><b>THREE THINGS THAT NEVER GO ON THE ACCOUNT</b><p>Anything from the GroupMe. Women share prayer requests and hard things there, and it stays there. A close-up of someone's face she did not say yes to. Kids, unless a parent said yes first.</p></div>
+  </div>
+</section>
+
+<section class="hour a-dawn" id="look" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">The look</span>
+    <h2 class="ttl">Real women first, graphics <span class="end"><b>second</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Look at what actually works on our feed. Almost all of it is photos and video of real women at real Radiant nights, not designed graphics.</p>
+    <div class="feed">
+      <figure><img src="../assets/img/8eca1f46dc0e.jpg" alt="Hands holding red carnations"><figcaption><b>the detail shot</b>no faces, just the feeling</figcaption></figure>
+      <figure><img src="../assets/img/74f13ce3b456.jpg" alt="Two women at the Radiant Sisters photo wall"><figcaption><b>the photo wall</b>friends at the logo wall</figcaption></figure>
+      <figure><img src="../assets/img/15555b421b0a.jpg" alt="Women worshipping with hands raised"><figcaption><b>worship</b>from behind, the room in it</figcaption></figure>
+      <figure><img src="../assets/img/4b09626adcab.jpg" alt="A group of women together in the concourse"><figcaption><b>the girls, together</b>a group shot that looks like friends</figcaption></figure>
+      <figure><img src="../assets/img/a0c24624e0bb.jpg" alt="Reel: POV the girls get together for Radiant One Night"><figcaption><b>reel: pov</b>"the girls get together for one night"</figcaption></figure>
+      <figure><img src="../assets/img/1920f43054c8.jpg" alt="Reel: pov calling all radiant sisters"><figcaption><b>reel: the call</b>"calling all radiant sisters"</figcaption></figure>
+    </div>
+    <p class="micro">Six recent posts from @celebration.radiant.</p>
+
+    <h3>When it is a graphic: the declaration layout</h3>
+    <div class="soc-split tile-split">
+      <figure class="find">
+        <div class="tile">
+          <img class="tile-mark" src="../assets/img/3316dd09bfc7.png" alt="">
+          <div class="tile-eyebrow"><i></i>GATHER WITH US / WEDNESDAYS</div>
+          <div class="tile-head">SMALL GROUPS,<span>EVERY WEDNESDAY</span></div>
+          <div class="tile-rule"></div>
+          <p class="tile-lede">7:00 PM at every campus. Bring a friend and come exactly as you are.</p>
+        </div>
+        <figcaption>a social tile, built from the brand kit</figcaption>
+      </figure>
+      <ul class="rows soc-rows">
+        <li><b>Headline</b><i>Anton, all caps, two lines at most. The color changes at the line break.</i></li>
+        <li><b>Eyebrow</b><i>IBM Plex Mono in caps: who it is for, then what it is about.</i></li>
+        <li><b>Lede</b><i>Sentence case. The time, the place, the ask.</i></li>
+        <li><b>Season</b><i>Graphics follow whatever season we are in: the church's sermon series, the small group series, or that year's conference theme. Spring 2027 is Land of the Living, tied into Radiant Conference.</i></li>
+        <li><b>Color</b><i>One lead color per graphic. Rose is never text. Ember only for a date or a "register now".</i></li>
+        <li><b>The R</b><i>Top right on a solid field, never on top of a photo.</i></li>
+        <li><b>Never</b><i>Anton and the script font on the same graphic.</i></li>
+        <li><b>Scripture</b><i>One verse at most, with its reference, and only when it is doing work.</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hour a-morning" id="week" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">The week</span>
+    <h2 class="ttl">A week on the <span class="end"><b>account</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">We want to be engaged on the account multiple days a week, not only on Wednesday. Wednesday night is the anchor: a reminder before it, a recap after it, and stories and engagement through the rest of the week.</p>
+    <ul class="week">
+      <li><b>SUN</b><span>Only during conference week or a big event. Stage announcements, and share from @txcelebration.</span></li>
+      <li><b>MON</b><span>Plan the week. Check with campus leads for anything coming up.</span></li>
+      <li><b>TUE</b><span>Reminder graphic or story for Wednesday: the time, the study, bring a friend.</span></li>
+      <li class="hot"><b>WED</b><span>Capture the night at every campus. Stories while it happens.</span></li>
+      <li><b>THU</b><span>Recap post or reel from Wednesday. Add the best stories to the year's highlight.</span></li>
+      <li><b>FRI</b><span>Reply to comments and DMs. A story or two if there is something to share.</span></li>
+      <li><b>SAT</b><span>Rest. Stories every now and then, but the account does not need to post every day.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hour a-pink" id="storyideas" data-rail="#2B1016">
+  <div class="wrap">
+    <span class="stamp">Stories all week</span>
+    <h2 class="ttl">Story ideas for the <span class="end"><b>week</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Stories are the easiest way to stay engaged between Wednesdays. Pick a few of these each week and mix them up.</p>
+    <div class="sideas">
+      <figure><div class="story si" style="background-image:url(../assets/img/4b09626adcab.jpg)"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="si-card"><b>this week at radiant 🤍</b><span>wednesday &middot; 7:00 pm</span><span>every campus</span><span>week 7 of song of songs</span></div></div>
+        <figcaption><b>MON</b>this week at radiant</figcaption></figure>
+      <figure><div class="story si si-blue"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="st-big">TOMORROW NIGHT</div>
+        <div class="si-count"><i>small groups</i><b>wed 7:00 pm</b><em>&#9200; remind me</em></div></div>
+        <figcaption><b>TUE</b>countdown sticker</figcaption></figure>
+      <figure><div class="story si" style="background-image:url(../assets/img/15555b421b0a.jpg)"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="si-poll"><b>see you tonight?</b><span>yes!! 🙋‍♀️</span><span>bringing a friend 👯‍♀️</span></div></div>
+        <figcaption><b>WED</b>poll sticker</figcaption></figure>
+      <figure><div class="story si si-rose"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="si-text">in case you missed last night ✨</div>
+        <div class="si-post"><img src="../assets/img/74f13ce3b456.jpg" alt=""><span>celebration.radiant</span></div></div>
+        <figcaption><b>THU</b>share the recap post</figcaption></figure>
+      <figure><div class="story si" style="background-image:url(../assets/img/8eca1f46dc0e.jpg)"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="si-verse"><p>"He brought me to the banqueting house, and his banner over me was love."</p><span>SONG OF SOLOMON 2:4 (KJV)</span></div></div>
+        <figcaption><b>FRI</b>a verse from the study</figcaption></figure>
+      <figure><div class="story si si-sky"><span class="st-bar"></span><small>radiant sisters</small>
+        <div class="si-q"><b>first time coming? ask us anything 💬</b><span>type something...</span></div></div>
+        <figcaption><b>ANY DAY</b>question box</figcaption></figure>
+    </div>
+    <p class="micro">Example stories. Swap the study, the week and the photos for whatever season you are in.</p>
+  </div>
+</section>
+
+<section class="hour a-dusk" id="capture" data-rail="#3B3AC4">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">6:00</span><span class="ch-m">PM</span><span class="ch-l">Capture starts when leaders arrive</span></div>
+    <h2 class="ttl">The shot <span class="end"><b>list</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">One person per campus owns capture. Phone is fine. Get these, in this order, and you have a recap.</p>
+    <ul class="run soc-run">
+      <li><span class="t">6:00</span><span class="e">The room before anyone is in it: set tables, the stage</span><span class="d"></span><span class="r">wide, horizontal</span></li>
+      <li><span class="t">6:20</span><span class="e">The huddle: leaders together</span><span class="d"></span><span class="r">ask first</span></li>
+      <li><span class="t">6:45</span><span class="e">Women walking in, hugs at the door</span><span class="d"></span><span class="r">vertical video</span></li>
+      <li class="big"><span class="t">7:00</span><span class="e">The teaching, from the back of the room</span><span class="d"></span><span class="r">wide</span></li>
+      <li class="big"><span class="t">7:20</span><span class="e">Tables talking: hands, Bibles, coffee, laughing</span><span class="d"></span><span class="r">details, no close-ups</span></li>
+      <li><span class="t">8:30</span><span class="e">Friends after close, the photo wall if it is up</span><span class="d"></span><span class="r">ask first</span></li>
+    </ul>
+    <p class="pull">Send everything to Kass by Thursday morning. A photo nobody sends in might as well not exist.</p>
+  </div>
+</section>
+
+<section class="hour a-rose" id="stories" data-rail="#2B1016">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">7:00</span><span class="ch-m">PM</span><span class="ch-l">Stories while it happens</span></div>
+    <h2 class="ttl">Light and in the <span class="end"><b>moment</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Stories are for the women who are not there yet. Two or three a night is plenty. Post them, then put the phone down and be in the room.</p>
+    <div class="stories">
+      <div class="story st1"><span class="st-bar"></span><small>radiant sisters &middot; 6:52 pm</small><div class="st-big">TONIGHT</div><div class="st-sticker">doors at 7 &middot; every campus</div></div>
+      <div class="story st2" style="background-image:url(../assets/img/15555b421b0a.jpg)"><span class="st-bar"></span><small>radiant sisters &middot; 7:31 pm</small><div class="st-text">week 6 of song of songs</div></div>
+      <div class="story st3"><span class="st-bar"></span><small>radiant sisters &middot; 8:40 pm</small><div class="st-big">SAVE YOUR SEAT</div><div class="st-link">&#128279; join a radiant sisters group</div></div>
+    </div>
+    <p class="micro">Example stories. Before, during and after.</p>
+  </div>
+</section>
+
+<section class="hour a-red a-blue" id="recap" data-rail="#FFFFFF">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">THU</span><span class="ch-m">MORNING</span><span class="ch-l">The recap post</span></div>
+    <h2 class="ttl">From camera roll to <span class="end"><b>live</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <ul class="run">
+      <li><span class="t">1</span><span class="e">Pick 5 to 10 photos or one reel from what came in</span><span class="d"></span><span class="r">Kass</span></li>
+      <li><span class="t">2</span><span class="e">Choose a cover that shows real women, not an empty stage</span><span class="d"></span><span class="r">Kass</span></li>
+      <li><span class="t">3</span><span class="e">Write the caption: what happened, then the invite</span><span class="d"></span><span class="r">Kass</span></li>
+      <li class="big"><span class="t">4</span><span class="e">Send it to the group chat and decide together</span><span class="d"></span><span class="r">Kass, Ashley, Katie</span></li>
+      <li><span class="t">5</span><span class="e">Tag @txcelebration and the campus</span><span class="d"></span><span class="r">every post</span></li>
+      <li><span class="t">6</span><span class="e">Post, then share it to stories</span><span class="d"></span><span class="r">Katie</span></li>
+      <li><span class="t">7</span><span class="e">Add the best stories to the year's highlight</span><span class="d"></span><span class="r">Katie</span></li>
+    </ul>
+    <div class="caption-ex">
+      <div class="cx-h">A CAPTION THAT SOUNDS LIKE US</div>
+      <p>pov: it's wednesday night and the girls are back at their tables 🤍✨ week 6 of song of songs and we are LOVING it. if you've been waiting for a sign to come, this is it!! small groups every wednesday at every campus 🪩 link in bio to find your table</p>
+    </div>
+    <p class="micro">Write it the way you would text the girls. Emojis are welcome, caps when you are excited, and let the photos do most of the talking.</p>
+  </div>
+</section>
+
+<section class="hour a-pink" id="bignight" data-rail="#2B1016">
+  <div class="wrap">
+    <span class="stamp">Weeks out</span>
+    <h2 class="ttl">Building up a big <span class="end"><b>night</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">One Night was free, but every woman registered, and social media plus Sunday announcements at every campus is how word got out. Count backward from the date so this works for the next one.</p>
+    <ul class="countdown">
+      <li><b>8 WEEKS</b><span>Save the date graphic. Add the date to the bio.</span></li>
+      <li><b>6 WEEKS</b><span>Registration opens. Registration link at the top of the Linktree.</span></li>
+      <li><b>4 WEEKS</b><span>Who is speaking and what to expect. Speaker graphic, short reel.</span></li>
+      <li><b>2 WEEKS</b><span>"POV" reels and "calling all radiant sisters." Women inviting women.</span></li>
+      <li><b>WEEK OF</b><span>Countdown stories every day. Campus leads share to their own stories.</span></li>
+      <li class="hot"><b>THE NIGHT</b><span>Stories live from the room. Capture team at every entrance.</span></li>
+      <li><b>48 HOURS</b><span>Recap reel. Then a new highlight for that night under the year.</span></li>
+    </ul>
+    <p class="micro">These weeks are a starting point. Set the real dates with the coordinator and church communications before the first post.</p>
+  </div>
+</section>
+
+<section class="hour a-night" id="after" data-rail="#E9B8C0">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">AFTER</span><span class="ch-m">IT GOES LIVE</span><span class="ch-l">Comments, DMs and what to track</span></div>
+    <h2 class="ttl">Every reply is an <span class="end"><b>invitation</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <div class="cols">
+      <div class="panel panel-keep">
+        <div class="panel-h">REPLY YOURSELF</div>
+        <ul>
+          <li>"How do I join?" Send the Linktree, or "Join a Radiant Sisters Group" on the church website.</li>
+          <li>"What time?" Wednesdays at 7, every campus. Mornings too.</li>
+          <li>Kind comments get a heart and a thank you within a day.</li>
+        </ul>
+      </div>
+      <div class="panel panel-change">
+        <div class="panel-h">PASS ALONG</div>
+        <ul>
+          <li>A prayer request or something hard goes to the coordinator, not a quick reply.</li>
+          <li>Anything about a specific campus goes to that campus lead.</li>
+          <li>Questions you cannot answer go to sisters@celebration.church</li>
+        </ul>
+      </div>
+    </div>
+    <h3>What to track each semester</h3>
+    <ul class="rows">
+      <li><b>Followers</b><i>Start and end of the semester</i></li>
+      <li><b>Link clicks</b><i>From the Linktree, especially "Join a Radiant Sisters Group"</i></li>
+      <li><b>Best recap</b><i>Which post reached the most women, and why you think it did</i></li>
+      <li><b>Where she heard</b><i>Ask new women at tables. This feeds the small groups debrief.</i></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hour a-dawn" data-rail="#3B3AC4">
+  <div class="wrap">
+    <span class="stamp soc-stamp">before the next semester</span>
+    <h2 class="ttl">Start here next <span class="end"><b>time</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">What the account needs at the start of a semester, in the order you will need it.</p>
+    <ul class="checks">
+      <li><span class="box"></span><div><b>Confirm who is in each role</b><i>Social lead, designer, one capture person per campus</i></div></li>
+      <li><span class="box"></span><div><b>Update the bio and the Linktree</b><i>Days, times and the group sign-up link at the top</i></div></li>
+      <li><span class="box"></span><div><b>Make the semester's templates in Canva</b><i>Reminder, recap cover, big night, all in the declaration layout</i></div></li>
+      <li><span class="box"></span><div><b>Set up one shared folder for photos</b><i>Every campus sends Wednesday photos to the same place</i></div></li>
+      <li><span class="box"></span><div><b>Put the big nights on the calendar</b><i>Then count back the weeks-out posts</i></div></li>
+      <li><span class="box"></span><div><b>Write down the starting follower count</b><i>So the end of semester has something to compare to</i></div></li>
+    </ul>
+    <footer>
+      <img class="endmark" src="../assets/img/rs.png" alt="Radiant Sisters" width="46" height="46">
+      <p>part of the radiant sisters leader hub</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var dot=document.getElementById('dot'), t=document.getElementById('rtime');
+  if(!dot||!t) return;
+  var stops=[[0,'Every post'],[.08,'Before'],[.3,'The look'],[.44,'The week'],[.5,'All week'],[.57,'6:00 PM'],[.61,'7:00 PM'],[.69,'Thursday'],[.78,'Weeks out'],[.87,'After']];
+  function tick(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    dot.style.top=(p*100)+'%'; t.style.top=(p*100)+'%';
+    var y=window.scrollY+window.innerHeight*(0.08+p*0.84), col='#3B3AC4';
+    var secs=document.querySelectorAll('[data-rail]');
+    for(var s=0;s<secs.length;s++){
+      var r=secs[s].getBoundingClientRect(), top=r.top+window.scrollY;
+      if(y>=top && y<=top+r.height){ col=secs[s].getAttribute('data-rail'); break; }
+    }
+    t.style.color=col; dot.style.borderColor=col;
+    var label=stops[0][1];
+    for(var i=0;i<stops.length;i++){ if(p>=stops[i][0]) label=stops[i][1]; }
+    t.textContent=label;
+  }
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('resize',tick);
+  tick();
+})();
+</script>
+<script>{const s=()=>document.body.classList.toggle("scrolled",scrollY>60);addEventListener("scroll",s,{passive:true});s();}</script>
+</body>
+</html>

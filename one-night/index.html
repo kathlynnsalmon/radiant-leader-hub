@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radiant One Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#4A4AE8; --peri:#9BADD5; --beige:#E2D3B6; --green:#257343;
+  --pink:#E9B8C0; --rose:#D37A8F; --red:#D63B24;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);}
+body{margin:0;background:#120E1E;color:#F4EDE6;
+  font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:0 clamp(20px,5vw,34px);}
+
+/* ===== NIGHT RAIL ===== */
+.rail{position:fixed;left:max(10px,env(safe-area-inset-left,0px));
+  top:calc(env(safe-area-inset-top,0px) + 80px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
+  width:3px;border-radius:2px;z-index:40;
+  background:linear-gradient(180deg,#F3E6CE 0%,#E2D3B6 12%,#EFC9C4 26%,#D37A8F 40%,
+    #D63B24 54%,#A82A19 64%,#E9B8C0 78%,#4A4AE8 92%,#241B36 100%);opacity:.85;}
+.rail-dot{position:absolute;left:50%;top:0;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:3px solid var(--red);transform:translate(-50%,-50%);transition:top .12s linear;}
+.rail-time{position:absolute;left:16px;top:0;transform:translateY(-50%);
+  font-family:'Pinyon Script',cursive;font-size:21px;white-space:nowrap;
+  color:var(--railink,#C4301D);transition:top .12s linear,color .2s ease;}
+@media (max-width:900px){.rail{display:none;}}
+
+/* ===== SECTION ATMOSPHERES ===== */
+.hour{position:relative;padding:clamp(56px,9vw,104px) 0;overflow:hidden;}
+.a-dawn{background:linear-gradient(175deg,#FFFDF8 0%,#FAF2E4 100%);color:#1B1310;}
+.a-beige{background:linear-gradient(172deg,#FAF3E4 0%,#F1E4CB 100%);color:#1B1310;}
+.a-morning{background:linear-gradient(170deg,#FDF8EC 0%,#F6EAD6 58%,#EFD8C6 100%);color:#1B1310;}
+.a-dusk{background:linear-gradient(168deg,#F5E1D0 0%,#EFC7C2 55%,#E4ADB2 100%);color:#2B1016;}
+.a-rose{background:linear-gradient(165deg,#E6ADB2 0%,#D8889A 60%,#C7627C 100%);color:#2B1016;}
+.a-red{background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 60%),
+  linear-gradient(168deg,#C4301D 0%,#A2271A 55%,#7E1E14 100%);color:#fff;}
+.a-pink{background:linear-gradient(170deg,#F5D5D9 0%,#EABBC1 55%,#DFA5AF 100%);color:#2B1016;}
+.a-night{background:linear-gradient(170deg,#241B36 0%,#191327 55%,#100C1B 100%);color:#F2EBE4;}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;color:#fff;
+  min-height:min(96vh,780px);display:flex;align-items:center;
+  padding:clamp(70px,12vw,120px) 0;}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center 44%;
+  filter:saturate(1.06) contrast(1.03);}
+.hero-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(14,9,22,.52) 0%,rgba(14,9,22,.08) 32%,rgba(120,26,18,.36) 64%,rgba(18,14,30,.94) 100%);}
+.hero-scrim{position:absolute;left:0;right:0;top:16%;height:58%;
+  background:radial-gradient(62% 56% at 50% 50%,rgba(10,6,16,.58) 0%,rgba(10,6,16,.3) 56%,rgba(10,6,16,0) 100%);}
+.hero .wrap{position:relative;z-index:3;text-align:center;text-shadow:0 1px 20px rgba(8,4,14,.55);}
+.hero-eyebrow{font-size:clamp(10px,1.8vw,12px);letter-spacing:.3em;font-weight:600;opacity:.85;}
+.hero h1{margin:18px 0 0;font-weight:400;font-size:clamp(66px,16vw,150px);line-height:.86;}
+.hero .onenight{margin:2px 0 0;font-size:clamp(20px,4.6vw,40px);font-weight:600;letter-spacing:.2em;}
+.hero-kind{margin:26px 0 0;font-size:clamp(10px,1.8vw,12px);letter-spacing:.26em;font-weight:600;opacity:.82;}
+.hero-clock{margin:clamp(30px,5vw,44px) auto 0;max-width:560px;}
+.hc-rail{height:3px;border-radius:2px;background:linear-gradient(90deg,#F3E6CE 0%,#E2D3B6 12%,
+  #D37A8F 34%,#D63B24 54%,#A82A19 64%,#E9B8C0 80%,#4A4AE8 94%,#241B36 100%);}
+.hc-marks{display:flex;justify-content:space-between;margin-top:10px;
+  font-size:clamp(9px,1.7vw,11px);letter-spacing:.12em;font-weight:600;opacity:.8;}
+
+
+/* titles in caps, everything that is not a title in lowercase */
+h2,h3{text-transform:uppercase;letter-spacing:.005em;}
+h2{max-width:24ch;}
+figcaption,.panel-h,.gv-l,.ck-l,.hero-eyebrow,.hero-kind,.cm-t,
+.gc-grid b,.fact i,footer p,.costnote b,.hc-marks,.stamp,.ch-l,
+.campus em,.campus strong{text-transform:lowercase;letter-spacing:.1em;}
+.campus strong{letter-spacing:.04em;}
+.stamp,.ch-l,.rail-time{letter-spacing:0;}
+.hero-eyebrow,.hero-kind{letter-spacing:.2em;}
+
+
+/* roles with script names */
+.roles b{width:230px;}
+.who{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:24px;
+  color:var(--red);line-height:1.1;margin-top:3px;}
+/* layouts */
+figure.layout{margin:18px 0 22px;}
+figure.layout img{height:auto;object-fit:initial;border-radius:10px;}
+/* team crop */
+.pair figure.teamcrop img{object-position:center 26%;}
+
+/* ONE CASE RULE: titles in caps, everything else in lowercase */
+body{text-transform:lowercase;}
+h2,h3,.ch-n,.ch-m,.onenight{text-transform:uppercase;}
+.hero h1,.campus .script,footer .script,.endr,.gc-title{text-transform:none;}
+
+/* ===== HEADINGS ===== */
+.clock-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.ch-n{font-size:clamp(46px,10vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.85;}
+.ch-m{font-size:clamp(15px,3vw,21px);font-weight:700;}
+.ch-l{font-family:'Pinyon Script',cursive;font-size:clamp(20px,3.6vw,28px);opacity:.78;margin-left:12px;}
+.stamp{font-family:'Pinyon Script',cursive;font-size:clamp(22px,4vw,30px);color:var(--red);
+  display:block;margin-bottom:6px;}
+.a-red .stamp,.a-night .stamp{color:var(--pink);}
+h2{margin:0 0 14px;font-weight:600;font-size:clamp(27px,5vw,42px);line-height:1.08;
+  letter-spacing:-.02em;max-width:20ch;}
+.lead{margin:0 0 26px;max-width:56ch;font-size:clamp(16px,2.1vw,18px);opacity:.86;}
+h3{margin:34px 0 12px;font-size:19px;font-weight:700;letter-spacing:.01em;}
+.micro{margin:20px 0 0;font-size:15px;opacity:.68;max-width:58ch;}
+.pull{margin:30px 0 0;padding-top:16px;border-top:2px solid var(--red);
+  font-size:clamp(17px,2.3vw,20px);font-weight:500;max-width:56ch;}
+.a-red .pull,.a-night .pull{border-top-color:rgba(255,255,255,.5);}
+.flag{margin:24px 0 0;border-left:3px solid var(--red);padding:2px 0 2px 16px;
+  font-size:15.5px;opacity:.85;max-width:58ch;}
+.a-red .flag{border-left-color:#fff;opacity:.95;}
+
+/* ===== CLOCK MAP ===== */
+.cmap{margin:6px 0 30px;}
+.cmap a{display:flex;align-items:center;gap:14px;padding:13px 2px;
+  border-bottom:1px solid rgba(27,19,16,.12);text-decoration:none;color:inherit;}
+.cmap a:hover b{text-decoration:underline;}
+.cm-t{width:86px;flex:none;font-size:14px;font-weight:700;letter-spacing:.03em;}
+.cm-d{width:11px;height:11px;border-radius:50%;flex:none;}
+.cm-w{flex:1;min-width:0;}
+.cm-w b{display:block;font-size:16.5px;font-weight:700;}
+.cm-w i{display:block;font-style:normal;font-size:14.5px;opacity:.62;}
+.facts{display:flex;flex-wrap:wrap;gap:26px;padding-top:20px;border-top:2px solid #1B1310;}
+.fact b{display:block;font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1;}
+.fact i{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;opacity:.6;margin-top:5px;font-weight:600;}
+
+/* ===== GAP VIZ ===== */
+.gap{display:flex;align-items:flex-end;gap:10px;height:150px;margin:8px 0 26px;}
+.gv-p{width:12.5%;min-width:64px;height:46px;background:var(--peri);color:#1B2438;
+  border-radius:7px;padding:0 0 0 10px;display:flex;flex-direction:column;justify-content:center;}
+.gv-a{flex:1;height:100%;background:var(--red);color:#fff;border-radius:7px;
+  padding-left:18px;display:flex;flex-direction:column;justify-content:center;}
+.gv-n{font-size:22px;font-weight:700;line-height:1;letter-spacing:-.02em;}
+.gv-a .gv-n{font-size:clamp(40px,9vw,64px);}
+.gv-l{font-size:10px;letter-spacing:.18em;font-weight:700;opacity:.85;margin-top:4px;}
+.gv-a .gv-l{font-size:12px;margin-top:8px;}
+.swap div{display:flex;align-items:center;gap:14px;padding:12px 0;
+  border-bottom:1px solid rgba(27,19,16,.12);flex-wrap:wrap;}
+.sw-was{width:200px;flex:none;opacity:.5;text-decoration:line-through;font-size:15px;}
+.sw-is{flex:1;min-width:200px;font-weight:600;font-size:16.5px;}
+
+.costnote{background:rgba(226,211,182,.55);border-radius:12px;padding:22px 20px;margin-top:26px;max-width:58ch;}
+.costnote b{display:block;font-size:11px;letter-spacing:.2em;color:#6A5433;margin-bottom:8px;}
+.costnote p{margin:0;font-size:16px;}
+
+/* ===== LISTS / TABLES ===== */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 46px;
+  border-bottom:1px solid rgba(27,19,16,.12);font-size:16px;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:27px;height:27px;
+  border-radius:50%;background:#1B1310;color:#FAF3E4;font-size:13px;font-weight:700;
+  display:grid;place-items:center;}
+.rows{margin:0;padding:0;list-style:none;}
+.rows li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid rgba(27,19,16,.12);
+  align-items:baseline;flex-wrap:wrap;}
+.rows b{width:190px;flex:none;font-weight:700;font-size:15.5px;}
+.rows i{flex:1;min-width:200px;font-style:normal;font-size:15.5px;opacity:.72;}
+.a-red .rows li,.a-night .rows li{border-bottom-color:rgba(255,255,255,.18);}
+.a-red .rows i,.a-night .rows i{opacity:.8;}
+
+/* run sheet */
+.run{margin:0;padding:0;list-style:none;}
+.run li{display:grid;grid-template-columns:72px 1fr 68px 170px;gap:14px;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);}
+.run .t{font-weight:700;}
+.run .e{font-size:16.5px;}
+.run .d{font-size:14px;opacity:.65;}
+.run .r{font-size:14px;opacity:.75;}
+.run li.big{background:rgba(255,255,255,.08);border-radius:6px;padding-left:10px;padding-right:10px;}
+.run li.big .e{font-size:19px;font-weight:600;}
+.songs{margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.2);
+  display:flex;flex-wrap:wrap;gap:8px 28px;}
+.songs span{font-family:'Pinyon Script',cursive;font-size:23px;opacity:.9;}
+@media (max-width:720px){
+  .run li{grid-template-columns:64px 1fr;}
+  .run .d,.run .r{grid-column:2;font-size:13px;}
+}
+
+/* ===== CAMPUS ===== */
+.campuses{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px;}
+.campus{border-radius:8px;padding:12px 16px;color:#fff;text-align:center;flex:1 1 140px;}
+.campus .script{display:block;font-size:22px;line-height:1;}
+.campus em{display:block;font-style:normal;font-size:9px;letter-spacing:.2em;opacity:.85;font-weight:600;}
+.campus strong{display:block;font-size:12px;letter-spacing:.05em;margin-top:8px;}
+.c-peri{background:var(--peri);color:#1B2438;} .c-rose{background:var(--rose);}
+.c-red{background:var(--red);} .c-violet{background:var(--violet);} .c-green{background:var(--green);}
+
+/* ===== CARDS ===== */
+.gamecard{background:rgba(255,255,255,.72);border-radius:14px;padding:clamp(22px,4vw,32px);color:#2B1016;}
+.gc-title{font-size:clamp(34px,7vw,58px);line-height:.95;color:#9C2F1B;}
+.gc-rule{height:2px;width:110px;background:#C7627C;margin:14px 0;}
+.gc-how{font-size:17px;max-width:44ch;}
+.gc-grid{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;padding-top:16px;
+  border-top:1px solid rgba(43,16,22,.18);}
+.gc-grid b{display:block;font-size:10px;letter-spacing:.2em;opacity:.55;}
+.gc-grid i{display:block;font-style:normal;font-size:15.5px;font-weight:600;margin-top:4px;}
+.cookie{background:rgba(255,255,255,.66);border-radius:14px;padding:clamp(22px,4vw,30px);
+  color:#2B1016;margin-bottom:24px;}
+.ck-n{font-size:clamp(52px,12vw,88px);font-weight:700;letter-spacing:-.035em;line-height:.9;color:#B8324A;}
+.ck-l{font-size:12px;letter-spacing:.24em;font-weight:700;opacity:.55;margin-top:4px;}
+.ck-note{margin:14px 0 0;font-size:16px;max-width:46ch;}
+.verdict{font-size:clamp(24px,5vw,38px);font-weight:600;line-height:1.16;margin:6px 0 28px;letter-spacing:-.015em;}
+.verdict span{display:block;font-family:'Pinyon Script',cursive;font-weight:400;
+  font-size:clamp(30px,7vw,52px);color:var(--pink);letter-spacing:0;margin-top:6px;}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.panel{border-radius:12px;padding:22px 20px;border:1px solid rgba(255,255,255,.26);}
+.panel-keep{background:rgba(37,115,67,.5);} .panel-change{background:rgba(214,59,36,.52);}
+.panel-h{font-size:11px;letter-spacing:.24em;font-weight:700;margin-bottom:12px;opacity:.9;}
+.panel ul{margin:0;padding:0;list-style:none;}
+.panel li{font-size:15.5px;line-height:1.45;padding:9px 0;border-top:1px solid rgba(255,255,255,.2);}
+.panel li:first-child{border-top:none;padding-top:0;}
+
+/* ===== CHECKLIST ===== */
+.checks{margin:0;padding:0;list-style:none;}
+.checks li{display:flex;gap:15px;align-items:flex-start;padding:15px 0;
+  border-bottom:1px solid rgba(27,19,16,.12);}
+.box{width:19px;height:19px;border:2px solid var(--red);border-radius:3px;flex:none;margin-top:3px;}
+.checks b{display:block;font-size:16.5px;}
+.checks i{display:block;font-style:normal;font-size:14.5px;opacity:.62;margin-top:2px;}
+
+/* ===== PHOTOS ===== */
+figure{margin:26px 0;}
+figure img{width:100%;display:block;border-radius:12px;object-fit:cover;}
+figure.wide img{height:clamp(200px,34vw,330px);object-position:center 30%;}
+figure.preshowcrop img{object-position:center 58%;}
+figure.cookiecrop img{object-position:center 78%;}
+figure.crowdcrop img{object-position:center 74%;}
+figcaption{margin-top:9px;font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.5;}
+.a-red figcaption,.a-night figcaption{opacity:.7;}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:26px 0;}
+.pair figure{margin:0;}
+.pair img{height:clamp(190px,26vw,250px);}
+
+/* ===== NIGHT SECTION ===== */
+.night-photo{position:absolute;inset:0;background-size:cover;background-position:center 56%;}
+.night-veil{position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(14,10,24,.93) 0%,rgba(14,10,24,.88) 38%,rgba(14,10,24,.58) 60%,rgba(10,7,18,.92) 100%);}
+.a-night .wrap{position:relative;z-index:2;}
+
+footer{padding:52px 0 clamp(26px,6vw,44px);text-align:center;}
+footer .endr{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;
+  display:grid;place-items:center;font-weight:600;font-size:23px;margin:0 auto 12px;}
+footer .script{font-size:42px;color:var(--red);line-height:1;}
+footer p{margin:14px 0 0;font-size:13px;letter-spacing:.12em;opacity:.55;font-weight:600;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+
+/* ===== HUB LINK ===== */
+.hublink{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(18px,env(safe-area-inset-left,0px));
+  color:#fff;text-decoration:none;font-size:12px;letter-spacing:.16em;font-weight:600;
+  padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(14,9,22,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.hublink:hover{background:rgba(14,9,22,.6);}
+.hublink:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
+/* ===== SITE NAV ===== */
+.sitenav{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);
+  background:rgba(20,14,30,.72);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);}
+.sn-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;height:56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.sn-brand{display:flex;align-items:baseline;gap:9px;color:#fff;text-decoration:none;flex:none;}
+.sn-brand span{font-family:'Pinyon Script',cursive;font-size:29px;line-height:1;text-transform:none;font-weight:400;}
+.sn-brand em{font-style:normal;font-size:10.5px;letter-spacing:.18em;font-weight:600;opacity:.72;text-transform:lowercase;}
+.sn-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.sn-links::-webkit-scrollbar{display:none;}
+.sn-links a{color:rgba(255,255,255,.84);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;
+  padding:8px 13px;border-radius:999px;white-space:nowrap;text-transform:lowercase;transition:background .15s ease;}
+.sn-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.sn-links a[aria-current="page"]{background:#fff;color:#1B1310;}
+.sn-links a:focus-visible,.sn-brand:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.rail{top:calc(env(safe-area-inset-top,0px) + 96px)!important;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);}
+@media (max-width:720px){.sn-brand em{display:none;}.sn-in{flex-wrap:wrap;height:auto;padding-block:8px 6px;gap:2px 8px;}
+  .sn-brand span{font-size:26px;}.sn-links{margin-left:0;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);}
+  .sn-links a{padding:7px 11px;font-size:12.5px;}.rail{top:calc(env(safe-area-inset-top,0px) + 120px)!important;}}
+@media (prefers-reduced-motion:reduce){.sn-links a{transition:none;}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F6EDE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1517" media="(prefers-color-scheme: dark)">
+<script>try{var m=localStorage.getItem("mode");document.documentElement.dataset.mode=m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/playbook.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="disc" href="../index.html" aria-label="Radiant leader hub home"><img src="../assets/img/rs.png" alt="" width="34" height="34"></a>
+  <nav class="dock" aria-label="Main"><a href="../index.html">home</a><a href="../one-night/index.html" aria-current="page">one night</a><a href="../small-groups/index.html">small groups</a><a href="../social-media/index.html">social media</a><a href="../feedback/index.html">leader feedback</a></nav>
+</header>
+<nav class="tabbar" aria-label="Main"><a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/></svg><span>home</span></a><a href="../one-night/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z"/></svg><span>one night</span></a><a href="../small-groups/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4.2" r="1.6"/><circle cx="12" cy="19.8" r="1.6"/><circle cx="4.2" cy="12" r="1.6"/><circle cx="19.8" cy="12" r="1.6"/></svg><span>groups</span></a><a href="../social-media/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.4"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg><span>social</span></a><a href="../feedback/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span>feedback</span></a></nav>
+
+
+
+<div class="rail" aria-hidden="true"><div class="rail-dot" id="dot"></div><div class="rail-time" id="rtime">Load-in</div></div>
+
+<header class="hero" data-rail="#F7EFE6">
+  <div class="hero-photo" style="background-image:url(../assets/img/65fba4bd7d2b.jpg)"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <p class="hero-eyebrow">CELEBRATION CHURCH &nbsp;&middot;&nbsp; GEORGETOWN &nbsp;&middot;&nbsp; SEPTEMBER 9</p>
+    <h1 class="ttl">Radiant One <span class="end"><b>Night</b><i class="mk" aria-hidden="true"></i></span></h1>
+    <p class="hero-kind">for the sisters who lead the next one</p>
+    <div class="hero-clock">
+      <div class="hc-rail"></div>
+      <div class="hc-marks"><span>9 AM</span><span>12</span><span>3 PM</span><span>5:30</span><span>7 PM</span><span>8:26</span><span>10 PM</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hour a-dawn" id="map" data-rail="#C4301D">
+  <div class="wrap">
+    <span class="stamp">The whole night</span>
+    <h2 class="ttl">One night, thirteen <span class="end"><b>hours</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">This playbook is ordered the way the day actually ran. Everything you need is filed at the hour you would need it.</p>
+    <nav class="cmap">
+      <a href="#before"><span class="cm-t">BEFORE</span><span class="cm-d" style="background:var(--beige)"></span><span class="cm-w"><b>What we decided, and who decided it</b><i>The plan, the people, the money</i></span></a>
+      <a href="#loadin"><span class="cm-t">9:00 AM</span><span class="cm-d" style="background:#EFD0B4"></span><span class="cm-w"><b>Load-in</b><i>Room, drape, logo wall, signage</i></span></a>
+      <a href="#fills"><span class="cm-t">5:30 PM</span><span class="cm-d" style="background:var(--rose)"></span><span class="cm-w"><b>Volunteers arrive</b><i>Rally at 6:15, merch opens at 6:00</i></span></a>
+      <a href="#preshow"><span class="cm-t">6:35 PM</span><span class="cm-d" style="background:#C7627C"></span><span class="cm-w"><b>Pre-show</b><i>She's Got It in the Bag</i></span></a>
+      <a href="#service"><span class="cm-t">7:00 PM</span><span class="cm-d" style="background:var(--red)"></span><span class="cm-w"><b>Lights down</b><i>The run sheet, minute by minute</i></span></a>
+      <a href="#after"><span class="cm-t">8:26 PM</span><span class="cm-d" style="background:var(--pink)"></span><span class="cm-w"><b>After party</b><i>4,000 cookies in the concourse</i></span></a>
+      <a href="#debrief"><span class="cm-t">10:00 PM</span><span class="cm-d" style="background:#2A2140"></span><span class="cm-w"><b>Doors locked</b><i>Teardown and what we learned</i></span></a>
+    </nav>
+    <div class="facts">
+      <div class="fact"><b>3,585</b><i>WOMEN CAME</i></div>
+      <div class="fact"><b>500</b><i>FIRST SCOPE</i></div>
+      <div class="fact"><b>5</b><i>CAMPUSES</i></div>
+      <div class="fact"><b>$65K</b><i>SPENT, WITH HONORARIUM</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="hour a-beige" id="before" data-rail="#C4301D">
+  <div class="wrap">
+    <span class="stamp">Before the clock starts</span>
+    <h2 class="ttl">It grew for weeks, and we grew with <span class="end"><b>it</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <div class="gap">
+      <div class="gv-p"><span class="gv-n">500</span><span class="gv-l">FIRST SCOPE</span></div>
+      <div class="gv-a"><span class="gv-n">3,585</span><span class="gv-l">REGISTERED AND CAME</span></div>
+    </div>
+    <p class="lead">Radiant One Night was first scoped for about 500 women. Registration told us otherwise, week over week, and 3,585 came. Because the climb was visible the whole way, every change below was a planned pivot rather than a scramble.</p>
+    <div class="swap">
+      <div><span class="sw-was">A smaller room</span><span class="sw-is">The Georgetown main auditorium</span></div>
+      <div><span class="sw-was">No merch</span><span class="sw-is">Tees, crewnecks, and Lisa Harper's study guide</span></div>
+      <div><span class="sw-was">Dessert for a few hundred</span><span class="sw-is">4,000 Crumbl cookies, a deliberate margin over the 3,585 registered</span></div>
+      <div><span class="sw-was">A light volunteer ask</span><span class="sw-is">Over 100 Dream Team volunteers across five campuses</span></div>
+    </div>
+    <figure class="wide crowdcrop"><img src="../assets/img/437d79e65a8d.jpg" alt="A packed auditorium with hands raised"><figcaption>THE ROOM REGISTRATION TOLD US TO BUILD FOR</figcaption></figure>
+    <p class="pull">Registration is what made this manageable. Sign-ups were visible weeks out, so every quantity decision was made against a real number instead of a hope. Open registration early, and watch it weekly.</p>
+    <div class="costnote"><b>WHAT THE PIVOT ACTUALLY COST</b><p>Not the room. Moving into the main auditorium was easy because it is our own building. What changed was the tier of the event: more manpower, the church events team brought in, merch sourced and staffed, and a bigger volunteer ask. Budget the people and the production, not the square footage.</p></div>
+  </div>
+</section>
+
+<section class="hour a-beige" data-rail="#C4301D">
+  <div class="wrap">
+    <span class="stamp">Before the clock starts</span>
+    <h2 class="ttl">The order we decided <span class="end"><b>things</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">There was no fixed planning calendar the first year. The event was scoped small and grew through registration, so decisions were made as the real number came in. A future team should expect the same: the plan moves as sign-ups move.</p>
+    <ol class="steps">
+      <li><b>Date and speaker.</b> A midweek evening, Lisa Harper booked. Announced about two months out.</li>
+      <li><b>The room.</b> Moved up to the main auditorium once projections climbed.</li>
+      <li><b>Merch.</b> Reversed an early no, which meant sourcing, ordering, and staffing a table.</li>
+      <li><b>Dessert count.</b> 4,000 cookies, matched to expected attendance.</li>
+      <li><b>Florals and décor.</b> A Matter of Taste Florist; drape, logo wall, and lights through the events team.</li>
+      <li><b>Dream Team.</b> Over 100 volunteers recruited by campus, each campus owning its own people.</li>
+      <li><b>Run sheet.</b> Worship, panel, promo, message, closing.</li>
+    </ol>
+    <p class="micro">Next time: turn this into a dated countdown. Speaker and date first, then room, then quantities, then volunteers, so quantity decisions get made once instead of revisited.</p>
+
+    <h3>Who held what</h3>
+    <ul class="rows roles"><li><b>Senior Pastor, founder<span class="who">Pastor Lori</span></b><i>Vision, hosting, ministry moment, speaker intro</i></li><li><b>Radiant Coordinator<span class="who">Ashley Self</span></b><i>Ministry lead for the night, panel moderator, closing</i></li><li><b>Events Coordinator<span class="who">Amy Stolte</span></b><i>Venue, vendors, décor, setup and teardown</i></li><li><b>Campus Lead Team<span class="who">Katie Salmon</span></b><i>Backend logistics, Dream Team, campus representation</i></li><li><b>Worship leaders<span class="who">Kari, Marie Louise, Mary</span></b><i>Set list and rehearsal</i></li><li><b>Panelists<span class="who">Ashley Self, Sammie Self, Barbie Acevedo, Bri Walker, Kendall</span></b><i>Community and small groups, one representative per campus</i></li><li><b>Pre-show hosts<span class="who">Roman Martinez, Sophia Garcia</span></b><i>Pre-service game: She's Got It in the Bag</i></li></ul>
+
+    
+    <h3>How word got out</h3>
+    <ul class="rows">
+      <li><b>Free, with registration</b><i>No ticket price, but every woman registered. Registration is what turned a guess into a weekly number.</i></li>
+      <li><b>Social media campaigns</b><i>Run ahead of the date across Radiant's channels</i></li>
+      <li><b>Sunday stage announcements</b><i>Promoted from the platform at every campus, not only Georgetown</i></li>
+      <li><b>One host campus, all campuses invited</b><i>Held at Georgetown and built for the whole church, which is why signage and volunteers were organized by campus</i></li>
+    </ul>
+
+    <h3>Where $65,000 went</h3>
+    <ul class="rows">
+      <li><b>Speaker</b><i>Lisa Harper, including honorarium</i></li>
+      <li><b>Dessert</b><i>4,000 Crumbl cookies, ordered direct rather than retail</i></li>
+      <li><b>Florals</b><i>A Matter of Taste Florist, Georgetown. They relocated in April 2026, so check the current address before ordering.</i></li>
+      <li><b>Décor and staging</b><i>Drape, florals, and painted letter. Quoted at $1,200 to $1,800.</i></li>
+      <li><b>Merch</b><i>Tees and crewnecks ordered from Comfort Colors, plus the study guide</i></li>
+      <li><b>Signage</b><i>Campus and off-site group signs</i></li>
+    </ul>
+    <p class="micro">This is the actual total, honorarium included. The décor line was a quote at the time of planning.</p>
+  </div>
+</section>
+
+<section class="hour a-morning" id="loadin" data-rail="#C4301D">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">9:00</span><span class="ch-m">AM</span><span class="ch-l">Load-in begins</span></div>
+    <h2 class="ttl">An empty room, thirteen hours <span class="end"><b>out</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Core team and events start here. Everything below has to be standing before volunteers arrive at 5:30.</p>
+    <figure class="wide"><img src="../assets/img/e589bfff053e.jpg" alt="The logo wall with a painted R and florals"><figcaption>the logo wall: tan drape, florals on pedestals</figcaption></figure>
+    <h3>Five campuses, five corners</h3>
+    <div class="campuses">
+      <div class="campus c-peri"><span class="script">Radiant</span><em>SISTERS</em><strong>GEORGETOWN</strong></div>
+      <div class="campus c-rose"><span class="script">Radiant</span><em>SISTERS</em><strong>CENTRAL AUSTIN</strong></div>
+      <div class="campus c-red"><span class="script">Radiant</span><em>SISTERS</em><strong>OFF-SITE</strong></div>
+      <div class="campus c-violet"><span class="script">Radiant</span><em>SISTERS</em><strong>LAKE TRAVIS</strong></div>
+      <div class="campus c-green"><span class="script">Radiant</span><em>SISTERS</em><strong>LEANDER</strong></div>
+    </div>
+    <ul class="rows">
+      <li><b>Logo wall</b><i>Tan drape behind the large painted letter, flanked with florals and candles</i></li>
+      <li><b>Nooks</b><i>Pipe and drape in white velvet</i></li>
+      <li><b>Concourse ceiling</b><i>String lights beam to beam. Pull them taut: loose reads cheap, taut reads elegant.</i></li>
+      <li><b>Panel staging</b><i>Lounge set: sofa, armchairs, side tables, rug, florals</i></li>
+      <li><b>Dessert tables</b><i>Three rounds near the columns. Do not set them until the service starts.</i></li>
+    </ul>
+    <h3>Two ways to set the concourse</h3><p class="micro" style="margin-top:0">Both layouts were drawn during planning and both are kept here, so the next team can choose based on their own numbers.</p><figure class="layout"><img src="../assets/img/d47f32ed5439.jpg" alt="Layout one"><figcaption>layout one: campus signs in a row across the concourse</figcaption></figure><figure class="layout"><img src="../assets/img/19bcfa1964a0.jpg" alt="Layout two"><figcaption>layout two: campus signs clustered, logo wall featured</figcaption></figure>
+  </div>
+</section>
+
+<section class="hour a-dusk" id="fills" data-rail="#8E2416">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">5:30</span><span class="ch-m">PM</span><span class="ch-l">The building fills</span></div>
+    <h2 class="ttl">Volunteers, then <span class="end"><b>everyone</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <ul class="rows">
+      <li><b>5:30</b><i>Dream Team arrives. Over 100 volunteers across five campuses, each campus owning its own people.</i></li>
+      <li><b>6:00</b><i>Building doors open. Merch table and community, half an hour before the auditorium.</i></li>
+      <li><b>6:15</b><i>Volunteer rally. Everyone in one room before the doors.</i></li>
+      <li><b>6:30</b><i>Auditorium doors open. Ushers in position.</i></li>
+    </ul>
+    <div class="pair">
+      <figure><img src="../assets/img/53fa9cf019c0.jpg" alt="Branded drinkware"><figcaption>BRANDED DRINKWARE</figcaption></figure>
+      <figure class="teamcrop"><img src="../assets/img/3411227b47af.jpg" alt="Lead team before doors"><figcaption>LEAD TEAM BEFORE DOORS</figcaption></figure>
+    </div>
+    <h3>On the merch table</h3>
+    <ul class="rows">
+      <li><b>Radiant tee</b><i>Script logo, Comfort Colors</i></li>
+      <li><b>Radiant crewneck</b><i>Script logo, Comfort Colors</i></li>
+      <li><b>Song of Songs</b><i>Lisa Harper's study guide with streaming video</i></li>
+    </ul>
+    <p class="micro">Merch was a late addition, so quantities were decided under pressure. Decide merch early enough next time to order against a real attendance estimate.</p>
+  </div>
+</section>
+
+<section class="hour a-rose" id="preshow" data-rail="#6E1710">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">6:35</span><span class="ch-m">PM</span><span class="ch-l">Twenty-five minutes to hold a room</span></div>
+    <h2 class="ttl">The room is filling and nothing has <span class="end"><b>started</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">This is the gap every event has and most events waste. One game filled it.</p>
+    <div class="gamecard">
+      <div class="gc-title script">She's Got It in the Bag</div>
+      <div class="gc-rule"></div>
+      <p class="gc-how">Women race to find a random item in their purse and run it to the front of the stage. First one there wins a study guide.</p>
+      <div class="gc-grid">
+        <div><b>RUNS</b><i>6:35 to 6:55 PM</i></div>
+        <div><b>NEEDS</b><i>Two hosts, a mic, a prize</i></div>
+        <div><b>COSTS</b><i>Nothing you weren't already buying</i></div>
+      </div>
+    </div>
+    <figure class="wide preshowcrop"><img src="../assets/img/f60885c7a309.jpg" alt="Hands raised during the pre-show game"><figcaption>HANDS UP BEFORE A SINGLE SONG</figcaption></figure>
+    <p class="pull">Keep this. It requires almost nothing, it gets women talking to the strangers beside them, and it means the room is warm before the first song rather than after the third.</p>
+  </div>
+</section>
+
+<section class="hour a-red" id="service" data-rail="#FFFFFF">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">7:00</span><span class="ch-m">PM</span><span class="ch-l">House lights down</span></div>
+    <h2 class="ttl">Eighty-six <span class="end"><b>minutes</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <ul class="run">
+      <li><span class="t">7:00</span><span class="e">Welcome and worship</span><span class="d">17:30</span><span class="r">Worship team</span></li>
+      <li><span class="t">7:17</span><span class="e">Ministry moment and transition</span><span class="d">2 min</span><span class="r">Senior Pastor</span></li>
+      <li><span class="t">7:19</span><span class="e">High five, offering, intro to panel</span><span class="d">:30</span><span class="r">Senior Pastor</span></li>
+      <li class="big"><span class="t">7:20</span><span class="e">Panel: community and small groups</span><span class="d">20 min</span><span class="r">Five campus reps, Coordinator moderating</span></li>
+      <li><span class="t">7:40</span><span class="e">Radiant 27 promo</span><span class="d">1 min</span><span class="r">Production</span></li>
+      <li><span class="t">7:41</span><span class="e">Speaker intro</span><span class="d">2 min</span><span class="r">Senior Pastor</span></li>
+      <li class="big"><span class="t">7:43</span><span class="e">Message</span><span class="d">40 min</span><span class="r">Lisa Harper</span></li>
+      <li><span class="t">8:23</span><span class="e">Closing</span><span class="d">3 min</span><span class="r">Radiant Coordinator</span></li>
+      <li><span class="t">8:26</span><span class="e">Dismiss to the concourse</span><span class="d"></span><span class="r">All</span></li>
+    </ul>
+    <div class="pair">
+      <figure><img src="../assets/img/f8c04a24353e.jpg" alt="The panel on stage"><figcaption>7:20 PM, THE PANEL</figcaption></figure>
+      <figure><img src="../assets/img/682001827322.jpg" alt="Lisa Harper speaking"><figcaption>7:43 PM, THE MESSAGE</figcaption></figure>
+    </div>
+    </div>
+</section>
+
+<section class="hour a-pink" id="after" data-rail="#8E2416">
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">8:26</span><span class="ch-m">PM</span><span class="ch-l">Doors open, concourse full</span></div>
+    <h2 class="ttl">3,585 women, nowhere to <span class="end"><b>be</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">The after party is not the wind-down. It is the reason a woman who came alone comes back.</p>
+    <div class="cookie">
+      <div class="ck-n">4,000</div>
+      <div class="ck-l">CRUMBL COOKIES</div>
+      <p class="ck-note">Ordered direct from the source rather than through a store. One per woman, no counting at the table, no one left out.</p>
+    </div>
+    <figure class="wide cookiecrop"><img src="../assets/img/ce0d54da38db.jpg" alt="A table stacked with pink cookie boxes"><figcaption>ONE TABLE, MINUTES AFTER DISMISSAL</figcaption></figure>
+    <ul class="rows">
+      <li><b>Dessert tables</b><i>Three rounds near the columns, set once the service started so the concourse stayed clear while women arrived</i></li>
+      <li><b>Campus corners</b><i>Signed areas gave 3,585 women a smaller place to land and someone to find</i></li>
+      <li><b>Merch</b><i>Still open. The table runs from 6:00 PM until the building closes.</i></li>
+    </ul>
+    <p class="pull">A room this size is only overwhelming if there is nowhere smaller to stand. The signage did that work.</p>
+  </div>
+</section>
+
+<section class="hour a-night" id="debrief" data-rail="#E9B8C0">
+  <div class="night-photo" style="background-image:url(../assets/img/23b960a631fe.jpg)"></div>
+  <div class="night-veil"></div>
+  <div class="wrap">
+    <div class="clock-h"><span class="ch-n">10:00</span><span class="ch-m">PM</span><span class="ch-l">Building closed, teardown done</span></div>
+    <h2 class="ttl">What we said <span class="end"><b>afterward</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="verdict">The night worked.<span>So we are doing it every semester.</span></p>
+    <div class="cols">
+      <div class="panel panel-keep">
+        <div class="panel-h">KEEP</div>
+        <ul>
+          <li>The format held at seven times the first estimate</li>
+          <li>Every woman leaving with a cookie in her hand</li>
+          <li>Campus corners, which made a huge room feel small</li>
+          <li>A pre-show that cost nothing and warmed the room</li>
+        </ul>
+      </div>
+      <div class="panel panel-change">
+        <div class="panel-h">CHANGE</div>
+        <ul>
+          <li>Plan against registration, not the first guess</li>
+          <li>Decide merch early, not mid-stream</li>
+          <li>Write the countdown down this time</li>
+          <li>Start from the checklist below</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pull">Now that this repeats every semester, the habit that matters most is a written debrief within a week, while the details are still true. That is what keeps this playbook honest.</p>
+  </div>
+</section>
+
+<section class="hour a-dawn" data-rail="#C4301D">
+  <div class="wrap">
+    <span class="stamp">before the next one</span>
+    <h2 class="ttl">Start here next <span class="end"><b>time</b><i class="mk" aria-hidden="true"></i></span></h2>
+    <p class="lead">Everything the first year taught us, in the order you will need it.</p>
+    <ul class="checks">
+      <li><span class="box"></span><div><b>Announce and open registration about two months out</b><i>That is how far ahead the first one was announced</i></div></li>
+      <li><span class="box"></span><div><b>Watch registration weekly</b><i>Let the real number set the room, the dessert count, and the volunteer ask</i></div></li>
+      <li><span class="box"></span><div><b>Decide merch early</b><i>Tees and crewnecks came from Comfort Colors</i></div></li>
+      <li><span class="box"></span><div><b>Book florals with A Matter of Taste</b><i>They relocated in April 2026, so confirm the address</i></div></li>
+      <li><span class="box"></span><div><b>Schedule Dream Team by campus</b><i>Over 100 volunteers at this size</i></div></li>
+      <li><span class="box"></span><div><b>Write the debrief within a week</b><i>While the details are still true</i></div></li>
+    </ul>
+    <footer>
+      <img class="endmark" src="../assets/img/rs.png" alt="Radiant Sisters" width="46" height="46">
+      <p>the first piece of the radiant sisters leader hub</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var dot=document.getElementById('dot'), t=document.getElementById('rtime');
+  if(!dot||!t) return;
+  var stops=[[0,'Load-in'],[.16,'Before'],[.38,'9:00 AM'],[.52,'5:30 PM'],[.62,'6:35 PM'],[.74,'7:00 PM'],[.85,'8:26 PM'],[.93,'10:00 PM']];
+  function tick(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    dot.style.top=(p*100)+'%'; t.style.top=(p*100)+'%';
+    var y=window.scrollY+window.innerHeight*(0.08+p*0.84), col='#C4301D';
+    var secs=document.querySelectorAll('[data-rail]');
+    for(var s=0;s<secs.length;s++){
+      var r=secs[s].getBoundingClientRect(), top=r.top+window.scrollY;
+      if(y>=top && y<=top+r.height){ col=secs[s].getAttribute('data-rail'); break; }
+    }
+    t.style.color=col; dot.style.borderColor=col;
+    var label=stops[0][1];
+    for(var i=0;i<stops.length;i++){ if(p>=stops[i][0]) label=stops[i][1]; }
+    t.textContent=label;
+  }
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('resize',tick);
+  tick();
+})();
+</script>
+<script>{const s=()=>document.body.classList.toggle("scrolled",scrollY>60);addEventListener("scroll",s,{passive:true});s();}</script>
+</body>
+</html>
